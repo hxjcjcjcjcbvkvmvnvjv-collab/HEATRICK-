@@ -1,0 +1,2559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>𝟓:𝟑𝟓 X'VIZX</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:system-ui,-apple-system,Roboto;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+  overflow:hidden;
+}
+
+/* FONDO SUAVE (SIN LAG) */
+.bg{
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at top,#2a0000,#000);
+}
+
+/* PANEL 3D */
+.panel{
+  width:380px;
+  background:linear-gradient(180deg,#1a0000,#050000);
+  border-radius:22px;
+  padding:16px;
+  animation:float 5s ease-in-out infinite;
+  box-shadow:
+    0 0 25px #ff0000,
+    0 0 60px rgba(255,0,0,.6);
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+/* HEADER */
+.header{
+  text-align:center;
+  padding:12px;
+  border-radius:14px;
+  font-weight:900;
+  font-size:18px;
+  background:linear-gradient(90deg,#600,#ff0000);
+  text-shadow:0 0 15px red;
+  margin-bottom:12px;
+}
+
+/* TABS */
+.tabs{
+  display:flex;
+  gap:6px;
+  margin-bottom:12px;
+}
+.tab{
+  flex:1;
+  text-align:center;
+  padding:8px;
+  border-radius:10px;
+  background:#120000;
+  opacity:.5;
+  font-size:13px;
+}
+.tab.active{
+  opacity:1;
+  background:#ff0000;
+  box-shadow:0 0 15px red;
+}
+
+/* SECCIONES */
+.section{display:none}
+.section.active{display:block}
+
+/* OPCIONES */
+.option{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:12px 0;
+  background:#0b0000;
+  padding:10px;
+  border-radius:14px;
+  border:1px solid rgba(255,0,0,.3);
+  cursor:pointer;
+}
+
+/* CHECK ACTIVABLE */
+.check{
+  width:18px;
+  height:18px;
+  border-radius:4px;
+  background:#200;
+  border:1px solid #800;
+  transition:.2s;
+}
+.check.active{
+  background:#ff0000;
+  box-shadow:0 0 12px red;
+}
+
+/* SLIDER FLUIDO */
+input[type=range]{
+  width:100%;
+  accent-color:red;
+}
+
+/* SELECT */
+select{
+  width:100%;
+  background:#080000;
+  color:#fff;
+  border:1px solid red;
+  border-radius:10px;
+  padding:8px;
+}
+
+/* RADIO */
+.radio{
+  display:flex;
+  justify-content:space-between;
+  margin-top:8px;
+}
+
+/* BOTÓN */
+.btn{
+  width:100%;
+  padding:16px;
+  margin-top:14px;
+  border:none;
+  border-radius:22px;
+  font-weight:900;
+  background:linear-gradient(135deg,#ff0000,#600);
+  color:#fff;
+  box-shadow:0 0 25px red;
+}
+
+/* STATUS */
+.status{
+  text-align:center;
+  margin-top:10px;
+  font-size:13px;
+  color:#ff5555;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="panel">
+
+  <div class="header">𝟓:𝟑𝟓  X'VIZX 👹</div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="tab(0)">AIM</div>
+    <div class="tab" onclick="tab(1)">OPT</div>
+    <div class="tab" onclick="tab(2)">VIP</div>
+  </div>
+
+  <!-- AIM -->
+  <div class="section active">
+    <div class="option" onclick="toggle(this)">
+      <div class="check"></div>AIM BOT 70%
+    </div>
+    <div class="option" onclick="toggle(this)">
+      <div class="check"></div>SENSI XIT
+    </div>
+    <div class="option" onclick="toggle(this)">
+      <div class="check"></div>CABEZA FULL
+    </div>
+
+    <label>DPI</label>
+    <input type="range" min="1" max="100" value="60">
+
+    <label>Sensibilidad</label>
+    <select>
+      <option>BAJA</option>
+      <option selected>MEDIA</option>
+      <option>ALTA</option>
+    </select>
+  </div>
+
+  <!-- OPT -->
+  <div class="section">
+    <div class="option" onclick="toggle(this)">
+      <div class="check"></div>Optimizar Sensibilidad
+    </div>
+    <div class="option" onclick="toggle(this)">
+      <div class="check"></div>Optimizar Celular
+    </div>
+    <div class="option" onclick="toggle(this)">
+      <div class="check"></div>Optimizar Toques
+    </div>
+  </div>
+
+  <!-- VIP -->
+  <div class="section">
+    <div class="option" onclick="toggle(this)">
+      <div class="check"></div>MODO VIZX VIP 🩸
+    </div>
+
+    <button class="btn" onclick="entrar()">ENTRAR 🩸</button>
+  </div>
+
+  <div class="status">VIZX MODE XIT</div>
+</div>
+
+<script>
+// TABS
+function tab(i){
+  document.querySelectorAll(".tab").forEach((t,n)=>t.classList.toggle("active",n===i));
+  document.querySelectorAll(".section").forEach((s,n)=>s.classList.toggle("active",n===i));
+}
+
+// SONIDO ELÉCTRICO
+let audio;
+function sound(){
+  if(!audio){
+    audio=new (window.AudioContext||window.webkitAudioContext)();
+  }
+  const o=audio.createOscillator();
+  const g=audio.createGain();
+  o.type="square";
+  o.frequency.value=900;
+  o.connect(g); g.connect(audio.destination);
+  g.gain.setValueAtTime(.15,audio.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.15);
+  o.start(); o.stop(audio.currentTime+.15);
+}
+
+// TOGGLE OPCIONES
+function toggle(el){
+  const c=el.querySelector(".check");
+  c.classList.toggle("active");
+  sound();
+  navigator.vibrate?.(50);
+}
+
+// ENTRAR FREE FIRE
+function entrar(){
+  sound();
+  location.href="intent://#Intent;scheme=freefireth;package=com.dts.freefireth;end";
+}
+</script>
+
+
+<!--
+ZONA OCULTA – SOLO HTML
+CREADOR DEL AUXILIO | VIZX STORE
+
+aim.lock=true
+no.recoil-stable
+aim.bot-precision
+head.trick=active
+aim.precision=high
+stability.pro-enabled
+aim.lock=true
+no.recoil-stable
+aim.bot-precision
+head.trick=active
+aim.precision=high
+stability.pro-enabled
+touch.sensitivity.ultra
+touch.response.fast
+touch.calibration.auto
+fps.max-lock
+fps.stability-high
+cpu.boost=true
+gpu.boost=true
+no.recoil-stable = true
+no.recoil-ultra = true
+no.recoil-max = true
+no.recoil-fast = true
+no.recoil-linear = true
+no.recoil-soft = true
+no.recoil-smooth = true
+no.recoil-adaptive = true
+no.recoil-calibrated = true
+no.recoil-edge = 0.05
+no.recoil-center = 0.03
+no.recoil-flick = 1.2
+no.recoil-swipe = 1.1
+no.recoil-tap = 1.0
+no.recoil-hold = 0.9
+no.recoil-release = 1.0
+no.recoil-jitter = 0.02
+no.recoil-micro = 0.01
+no.recoil-multi = 1
+no.recoil-hover = true
+no.recoil-stylus = true
+no.recoil-pressure = 1.4
+no.recoil-tilt = 45
+no.recoil-button = true
+no.recoil-eraser = true
+no.recoil-distance = 0.05
+no.recoil-multi-finger = 5
+no.recoil-tap-hold = 0.2
+no.recoil-swipe-velocity = 1.5
+no.recoil-gesture = true
+no.recoil-latency = 3
+no.recoil-response = true
+no.recoil-sensitivity = 1.2
+no.recoil-precision-max = true
+no.recoil-path-stable = true
+no.recoil-drag-smooth = true
+no.recoil-flick-ultra = true
+no.recoil-release-blend = 0.95
+no.recoil-acceleration-linear = true
+no.recoil-deceleration-soft = true
+no.recoil-jitter-min = 0.01
+no.recoil-input-blend = 0.9
+no.recoil-multi-touch = true
+no.recoil-hover-refine = true
+no.recoil-stylus-calibration = true
+no.recoil-tap-hold-tune = 0.18
+no.recoil-swipe-refine = 0.95
+no.recoil-flick-refine = 1.1
+no.recoil-drag-refine = 0.98
+no.recoil-response-sync = true
+no.recoil-jitter-guard = true
+no.recoil-cpu-boost = true
+no.recoil-gpu-boost = true
+no.recoil-ram-optimize = true
+no.recoil-fps-max = 144
+no.recoil-display-refresh = 120
+no.recoil-game-mode = true
+no.recoil-network-sync = true
+no.recoil-system-cache = true
+no.recoil-thermal-safe = true
+no.recoil-background-process = true
+no.recoil-optimization-max = true
+no.recoil-aim-lock = true
+no.recoil-aim-bot = true
+no.recoil-aim-headshot = true
+no.recoil-aim-micro = 0.02
+no.recoil-aim-path = true
+no.recoil-aim-drag = 0.95
+no.recoil-aim-swipe = 1.1
+no.recoil-aim-flick = 1.2
+no.recoil-aim-tap = 1.0
+no.recoil-aim-long-press = 0.45
+no.recoil-aim-release = 1.0
+no.recoil-aim-jitter = 0.01
+no.recoil-aim-input = true
+no.recoil-aim-hover = true
+no.recoil-aim-stylus = true
+no.recoil-aim-multi = 5
+no.recoil-aim-calibration = true
+no.recoil-aim-tuning = true
+no.recoil-aim-response = true
+no.recoil-aim-sync = true
+no.recoil-aim-linear = true
+no.recoil-aim-soft = true
+no.recoil-aim-ultra = true
+no.recoil-aim-high = true
+no.recoil-aim-max = true
+no.recoil-aim-smooth = 0.98
+no.recoil-aim-stable = true
+no.recoil-aim-precision = true
+no.recoil-aim-predict = true
+no.recoil-aim-refine = 0.95
+no.recoil-aim-edge = 0.05
+no.recoil-aim-center = 0.03
+no.recoil-aim-flick-speed = 1.5
+no.recoil-aim-drag-speed = 1.2
+no.recoil-aim-path-linear = true
+no.recoil-aim-release-smooth = 0.98
+no.recoil-aim-acceleration-linear = true
+no.recoil-aim-deceleration-soft = true
+no.recoil-aim-jitter-min = 0.01
+no.recoil-aim-input-blend = 0.9
+no.recoil-aim-multi-touch = true
+no.recoil-aim-hover-refine = true
+no.recoil-aim-stylus-mode = true
+no.recoil-aim-stylus-pressure = 2000
+no.recoil-aim-stylus-tilt = 50
+no.recoil-aim-stylus-button = true
+no.recoil-aim-stylus-eraser = true
+no.recoil-aim-hover-distance = 10
+no.recoil-aim-multi-finger-max = 7
+no.recoil-aim-tap-hold-delay = 0.15
+no.recoil-aim-swipe-velocity = 1.4
+no.recoil-aim-gesture-sensitivity = high
+no.recoil-aim-latency-target = 2
+no.recoil-sensitivity-ultra = true
+no.recoil-sensitivity-high = true
+no.recoil-sensitivity-precise = true
+no.recoil-sensitivity-stable = true
+no.recoil-sensitivity-flick = true
+no.recoil-sensitivity-swipe = true
+no.recoil-sensitivity-tap = true
+no.recoil-sensitivity-long-press = true
+no.recoil-sensitivity-drag = true
+no.recoil-sensitivity-edge = 0.05
+no.recoil-sensitivity-center = 0.03
+no.recoil-sensitivity-micro = 0.01
+no.recoil-sensitivity-multi-touch = true
+no.recoil-sensitivity-stylus = true
+no.recoil-calibration-auto = true
+no.recoil-calibration-micro = 0.02
+no.recoil-calibration-surface = true
+no.recoil-calibration-motion = true
+no.recoil-calibration-drift = 0.01
+no.recoil-calibration-path = true
+no.recoil-calibration-edge = 0.05
+no.recoil-calibration-center = 0.03
+no.recoil-calibration-multi-finger = 5
+no.recoil-calibration-hover = true
+no.recoil-calibration-stylus = true
+no.recoil-calibration-tap-hold = 0.15
+no.recoil-calibration-swipe = 0.95
+no.recoil-calibration-flick = 1.2
+no.recoil-calibration-drag = 0.98
+no.recoil-response-latency = 3
+no.recoil-response-filter = kalman
+no.recoil-response-smoothing = adaptive
+no.recoil-response-stabilization = true
+no.recoil-response-jitter = 0.01
+no.recoil-response-noise = adaptive
+no.recoil-response-max-velocity = 2.0
+no.recoil-response-min-velocity = 0.1
+no.recoil-response-curve = custom_exp
+no.recoil-response-deadzone = 0.25
+no.recoil-response-multi-touch = true
+no.recoil-response-gesture = true
+no.recoil-response-double-tap = 0.2
+no.recoil-response-swipe-threshold = 0.25
+no.recoil-response-flick-velocity = 1.5
+no.recoil-response-hover-detection = true
+no.recoil-response-stylus-mode = true
+no.recoil-response-stylus-pressure = 2000
+no.recoil-response-stylus-tilt = 50
+no.recoil-response-stylus-button = true
+no.recoil-response-stylus-eraser = true
+no.recoil-cpu-performance = true
+no.recoil-cpu-core-priority = high
+no.recoil-cpu-cache = aggressive
+no.recoil-cpu-latency = min
+no.recoil-cpu-idle = reduce
+no.recoil-cpu-background-limit = strict
+no.recoil-cpu-thread-sync = true
+no.recoil-cpu-stability = max
+no.recoil-gpu-performance = true
+no.recoil-gpu-render-priority = high
+no.recoil-gpu-frame-queue = short
+no.recoil-gpu-shader-cache = true
+no.recoil-gpu-texture-cache = optimized
+no.recoil-gpu-pipeline = low
+no.recoil-gpu-memory = optimized
+no.recoil-gpu-latency = min
+no.recoil-gpu-stability = high
+no.recoil-ram-optimize = aggressive
+no.recoil-ram-cache-trim = true
+no.recoil-ram-background-limit = strict
+no.recoil-ram-foreground-reserve = true
+no.recoil-ram-latency = low
+no.recoil-ram-stability = high
+no.recoil-ram-multi-task = true
+no.recoil-storage-io-boost = true
+no.recoil-storage-read = max
+no.recoil-storage-write = max
+no.recoil-storage-trim = true
+no.recoil-storage-cache = optimized
+no.recoil-storage-latency = min
+no.recoil-storage-stability = high
+no.recoil-fps-stability = true
+no.recoil-fps-frame-pacing = true
+no.recoil-fps-drop-protection = true
+no.recoil-fps-render-priority = high
+no.recoil-fps-consistency = true
+no.recoil-fps-input-sync = true
+no.recoil-fps-network-sync = true
+no.recoil-fps-frame-smooth = true
+no.recoil-fps-refresh = 120
+no.recoil-fps-frame-blend = true
+no.recoil-fps-frame-guard = true
+no.recoil-fps-stutter-reduction = true
+no.recoil-display-refresh-adaptive = true
+no.recoil-display-refresh-lock = true
+no.recoil-display-vsync = adaptive
+no.recoil-display-pipeline = low
+no.recoil-display-scanout = optimized
+no.recoil-display-buffer = triple
+no.recoil-display-compositor = optimized
+no.recoil-display-frame-guard = true
+no.recoil-display-motion = smooth
+no.recoil-display-frame-balance = true
+no.recoil-display-touch-sync = true
+no.recoil-display-thread-priority = high
+no.recoil-display-animations = reduced
+no.recoil-display-stability = max
+no.recoil-game-performance-mode = true
+no.recoil-game-background-limit = strict
+no.recoil-game-cpu-boost = true
+no.recoil-game-gpu-boost = true
+no.recoil-game-frame-stability = true
+no.recoil-game-input-sync = true
+no.recoil-game-network-boost = true
+no.recoil-game-thermal-balance = safe
+no.recoil-game-overlay-disable = true
+no.recoil-game-audio-latency = min
+no.recoil-game-ready = true
+no.recoil-network-low-latency = true
+no.recoil-network-packet-priority = high
+no.recoil-network-buffer = optimized
+no.recoil-network-jitter = guard
+no.recoil-network-sync = true
+no.recoil-network-stability = max
+no.recoil-system-cache-clean = true
+no.recoil-system-cache-priority = high
+no.recoil-system-cache-stability = max
+no.recoil-system-cache-latency = min
+no.recoil-system-cache-sync = true
+no.recoil-thermal-smart = true
+no.recoil-thermal-cpu-limit = raise
+no.recoil-thermal-gpu-limit = raise
+no.recoil-thermal-monitor = true
+no.recoil-background-process-limit = strict
+no.recoil-background-process-cleanup = true
+no.recoil-background-process-priority = high
+no.recoil-background-process-freeze = true
+no.recoil-optimization-full-enable = true
+no.recoil-optimization-performance = max
+no.recoil-optimization-fps-stable = true
+no.recoil-optimization-sensitivity = ultra
+no.recoil-optimization-stability = max
+no.recoil-optimization-cpu-gpu-ram = true
+no.recoil-optimization-network = true
+no.recoil-optimization-display = true
+no.recoil-optimization-game-mode = true
+no.recoil-aim-lock = true
+no.recoil-aim-bot = true
+no.recoil-aim-headshot = true
+no.recoil-aim-precision = high
+no.recoil-aim-flick = 1.5
+no.recoil-aim-swipe = 1.3
+no.recoil-aim-drag = 1.0
+no.recoil-aim-tap = 1.0
+no.recoil-aim-long-press = 0.45
+no.recoil-aim-release = 0.95
+no.recoil-aim-jitter = 0.01
+no.recoil-aim-input = true
+no.recoil-aim-hover = true
+no.recoil-aim-stylus = true
+no.recoil-aim-multi = 5
+no.recoil-aim-calibration = true
+no.recoil-aim-tuning = true
+no.recoil-aim-response = true
+no.recoil-aim-sync = true
+no.recoil-aim-linear = true
+no.recoil-aim-soft = true
+no.recoil-aim-ultra = true
+no.recoil-aim-high = true
+no.recoil-aim-max = true
+no.recoil-aim-smooth = 0.98
+no.recoil-aim-stable = true
+no.recoil-aim-predict = true
+no.recoil-aim-refine = 0.95
+no.recoil-aim-edge = 0.05
+no.recoil-aim-center = 0.03
+no.recoil-aim-flick-speed = 1.5
+no.recoil-aim-drag-speed = 1.2
+no.recoil-aim-path-linear = true
+no.recoil-aim-release-smooth = 0.98
+no.recoil-aim-acceleration-linear = true
+no.recoil-aim-deceleration-soft = true
+no.recoil-aim-jitter-min = 0.01
+no.recoil-aim-input-blend = 0.9
+no.recoil-aim-multi-touch = true
+no.recoil-aim-hover-refine = true
+no.recoil-aim-stylus-mode = true
+no.recoil-aim-stylus-pressure = 2000
+no.recoil-aim-stylus-tilt = 50
+no.recoil-aim-stylus-button = true
+no.recoil-aim-stylus-eraser = true
+no.recoil-aim-hover-distance = 10
+no.recoil-aim-multi-finger-max = 7
+no.recoil-aim-tap-hold-delay = 0.15
+no.recoil-aim-swipe-velocity = 1.4
+no.recoil-aim-gesture-sensitivity = high
+no.recoil-aim-latency-target = 2
+no.recoil-sensitivity-ultra = true
+no.recoil-sensitivity-high = true
+no.recoil-sensitivity-precise = true
+no.recoil-sensitivity-stable = true
+no.recoil-sensitivity-flick = true
+no.recoil-sensitivity-swipe = true
+no.recoil-sensitivity-tap = true
+no.recoil-sensitivity-long-press = true
+no.recoil-sensitivity-drag = true
+no.recoil-sensitivity-edge = 0.05
+no.recoil-sensitivity-center = 0.03
+no.recoil-sensitivity-micro = 0.01
+no.recoil-sensitivity-multi-touch = true
+no.recoil-sensitivity-stylus = true
+no.recoil-calibration-auto = true
+aim.stability.level 1
+aim.stability.filter on
+aim.stability.balance high
+aim.stability.micro 1
+aim.stability.flow on
+aim.stability.predict 1
+aim.stability.follow 1
+aim.stability.jitter.block 1
+aim.stability.noise 0
+aim.stability.snap soft
+aim.tracking.mode smooth
+aim.tracking.speed adaptive
+aim.tracking.lock soft
+aim.tracking.precision high
+aim.tracking.consistency max
+aim.tracking.delay low
+aim.tracking.curve linear
+aim.tracking.sync on
+aim.tracking.axis.balance 1
+aim.tracking.micro.adjust 1
+aim.control.vertical.soft 1
+aim.control.horizontal.soft 1
+aim.control.recoil.reduce 1
+aim.control.recoil.filter on
+aim.control.recoil.predict 1
+aim.control.recoil.follow 1
+aim.control.recoil.balance stable
+aim.control.recoil.micro 1
+aim.control.recoil.snap soft
+aim.control.recoil.jitter.block 1
+aim.input.latency low
+aim.input.response fast
+aim.input.smooth 1
+aim.input.filter off
+aim.input.precision high
+aim.input.flow on
+aim.input.axis.lock soft
+aim.input.deadzone 0
+aim.input.micro.control 1
+aim.input.sync on
+aim.touch.stability high
+aim.touch.follow 1
+aim.touch.predict 1
+aim.touch.flow on
+aim.touch.micro.adjust 1
+aim.touch.noise 0
+aim.touch.jitter.block 1
+aim.touch.response smooth
+aim.touch.curve fast
+aim.touch.balance stable
+aim.assist.feel.enabled 1
+aim.assist.feel.strength soft
+aim.assist.feel.snap low
+aim.assist.feel.drag micro
+aim.assist.feel.slowdown slight
+aim.assist.feel.stability high
+aim.assist.feel.tracking smooth
+aim.assist.feel.response fast
+aim.assist.feel.precision high
+aim.assist.feel.consistency max
+AIM_BOT_sensitivity_001=1.01
+AIM_BOT_sensitivity_002=1.02
+AIM_BOT_sensitivity_003=1.03
+AIM_BOT_sensitivity_004=1.04
+AIM_BOT_sensitivity_005=1.05
+AIM_BOT_sensitivity_006=1.06
+AIM_BOT_sensitivity_007=1.07
+AIM_BOT_sensitivity_008=1.08
+AIM_BOT_sensitivity_009=1.09
+AIM_BOT_sensitivity_010=1.10
+AIM_BOT_axis_x_011=1.05
+AIM_BOT_axis_y_012=1.03
+AIM_BOT_axis_x_013=1.06
+AIM_BOT_axis_y_014=1.04
+AIM_BOT_axis_x_015=1.07
+AIM_BOT_axis_y_016=1.05
+AIM_BOT_axis_x_017=1.08
+AIM_BOT_axis_y_018=1.06
+AIM_BOT_axis_x_019=1.09
+AIM_BOT_axis_y_020=1.07
+AIM_BOT_scale_x_021=1.10
+AIM_BOT_scale_y_022=1.00
+AIM_BOT_scale_x_023=1.11
+AIM_BOT_scale_y_024=1.01
+AIM_BOT_scale_x_025=1.12
+AIM_BOT_scale_y_026=1.02
+AIM_BOT_scale_x_027=1.13
+AIM_BOT_scale_y_028=1.03
+AIM_BOT_scale_x_029=1.14
+AIM_BOT_scale_y_030=1.04
+AIM_BOT_fine_031=1.01
+AIM_BOT_fine_032=1.02
+AIM_BOT_fine_033=1.03
+AIM_BOT_fine_034=1.04
+AIM_BOT_fine_035=1.05
+AIM_BOT_micro_036=1.01
+AIM_BOT_micro_037=1.02
+AIM_BOT_micro_038=1.03
+AIM_BOT_micro_039=1.04
+AIM_BOT_micro_040=1.05
+AIM_BOT_precision_041=1.06
+AIM_BOT_precision_042=1.07
+AIM_BOT_precision_043=1.08
+AIM_BOT_precision_044=1.09
+AIM_BOT_precision_045=1.10
+AIM_BOT_stability_046=1.05
+AIM_BOT_stability_047=1.06
+AIM_BOT_stability_048=1.07
+AIM_BOT_stability_049=1.08
+AIM_BOT_stability_050=1.09
+AIM_BOT_response_051=instant
+AIM_BOT_response_052=fast
+AIM_BOT_response_053=instant
+AIM_BOT_response_054=fast
+AIM_BOT_response_055=instant
+AIM_BOT_response_056=fast
+AIM_BOT_tracking_057=smooth
+AIM_BOT_tracking_058=smooth
+AIM_BOT_tracking_059=stable
+AIM_BOT_tracking_060=stable
+AIM_BOT_tracking_061=stable
+AIM_BOT_tracking_062=stable
+AIM_BOT_follow_063=enabled
+AIM_BOT_follow_064=enabled
+AIM_BOT_follow_065=enabled
+AIM_BOT_follow_066=enabled
+AIM_BOT_follow_067=enabled
+AIM_BOT_follow_068=enabled
+AIM_BOT_snap_069=off
+AIM_BOT_snap_070=off
+AIM_BOT_snap_071=off
+AIM_BOT_snap_072=off
+AIM_BOT_snap_073=off
+AIM_BOT_snap_074=off
+AIM_BOT_drag_075=0
+AIM_BOT_drag_076=0
+AIM_BOT_drag_077=0
+AIM_BOT_drag_078=0
+AIM_BOT_drag_079=0
+AIM_BOT_drag_080=0
+AIM_BOT_friction_081=1
+AIM_BOT_friction_082=1
+AIM_BOT_friction_083=1
+AIM_BOT_friction_084=1
+AIM_BOT_friction_085=1
+AIM_BOT_friction_086=1
+AIM_BOT_precision_level_087=high
+AIM_BOT_precision_level_088=high
+AIM_BOT_precision_level_089=high
+AIM_BOT_precision_level_090=high
+AIM_BOT_micro_adjust_091=enabled
+AIM_BOT_micro_adjust_092=enabled
+AIM_BOT_micro_adjust_093=enabled
+AIM_BOT_micro_adjust_094=enabled
+AIM_BOT_micro_adjust_095=enabled
+AIM_BOT_scope_sensitivity_096=1.07
+AIM_BOT_scope_fine_097=1.05
+AIM_BOT_scope_micro_098=1.03
+AIM_BOT_scope_stability_099=1.08
+AIM_BOT_scope_speed_100=1.06
+AIM_BOT_PRECISION_001=1.01
+AIM_BOT_PRECISION_002=1.02
+AIM_BOT_PRECISION_003=1.03
+AIM_BOT_PRECISION_004=1.04
+AIM_BOT_PRECISION_005=1.05
+AIM_BOT_PRECISION_006=1.06
+AIM_BOT_PRECISION_007=1.07
+AIM_BOT_PRECISION_008=1.08
+AIM_BOT_PRECISION_009=1.09
+AIM_BOT_PRECISION_010=1.10
+AIM_BOT_PRECISION_011=1.05
+AIM_BOT_PRECISION_012=1.06
+AIM_BOT_PRECISION_013=1.07
+AIM_BOT_PRECISION_014=1.08
+AIM_BOT_PRECISION_015=1.09
+AIM_BOT_PRECISION_016=1.10
+AIM_BOT_PRECISION_017=1.11
+AIM_BOT_PRECISION_018=1.12
+AIM_BOT_PRECISION_019=1.13
+AIM_BOT_PRECISION_020=1.14
+AIM_BOT_PRECISION_021=1.01
+AIM_BOT_PRECISION_022=1.02
+AIM_BOT_PRECISION_023=1.03
+AIM_BOT_PRECISION_024=1.04
+AIM_BOT_PRECISION_025=1.05
+AIM_BOT_PRECISION_026=1.06
+AIM_BOT_PRECISION_027=1.07
+AIM_BOT_PRECISION_028=1.08
+AIM_BOT_PRECISION_029=1.09
+AIM_BOT_PRECISION_030=1.10
+AIM_BOT_PRECISION_031=1.05
+AIM_BOT_PRECISION_032=1.06
+AIM_BOT_PRECISION_033=1.07
+AIM_BOT_PRECISION_034=1.08
+AIM_BOT_PRECISION_035=1.09
+AIM_BOT_PRECISION_036=1.10
+AIM_BOT_PRECISION_037=1.11
+AIM_BOT_PRECISION_038=1.12
+AIM_BOT_PRECISION_039=1.13
+AIM_BOT_PRECISION_040=1.14
+AIM_BOT_PRECISION_041=1.01
+AIM_BOT_PRECISION_042=1.02
+AIM_BOT_PRECISION_043=1.03
+AIM_BOT_PRECISION_044=1.04
+AIM_BOT_PRECISION_045=1.05
+AIM_BOT_PRECISION_046=1.06
+AIM_BOT_PRECISION_047=1.07
+AIM_BOT_PRECISION_048=1.08
+AIM_BOT_PRECISION_049=1.09
+AIM_BOT_PRECISION_050=1.10
+AIM_BOT_PRECISION_051=1.05
+AIM_BOT_PRECISION_052=1.06
+AIM_BOT_PRECISION_053=1.07
+AIM_BOT_PRECISION_054=1.08
+AIM_BOT_PRECISION_055=1.09
+AIM_BOT_PRECISION_056=1.10
+AIM_BOT_PRECISION_057=1.11
+AIM_BOT_PRECISION_058=1.12
+AIM_BOT_PRECISION_059=1.13
+AIM_BOT_PRECISION_060=1.14
+AIM_BOT_PRECISION_061=1.01
+AIM_BOT_PRECISION_062=1.02
+AIM_BOT_PRECISION_063=1.03
+AIM_BOT_PRECISION_064=1.04
+AIM_BOT_PRECISION_065=1.05
+AIM_BOT_PRECISION_066=1.06
+AIM_BOT_PRECISION_067=1.07
+AIM_BOT_PRECISION_068=1.08
+AIM_BOT_PRECISION_069=1.09
+AIM_BOT_PRECISION_070=1.10
+AIM_BOT_PRECISION_071=1.05
+AIM_BOT_PRECISION_072=1.06
+AIM_BOT_PRECISION_073=1.07
+AIM_BOT_PRECISION_074=1.08
+AIM_BOT_PRECISION_075=1.09
+AIM_BOT_PRECISION_076=1.10
+AIM_BOT_PRECISION_077=1.11
+AIM_BOT_PRECISION_078=1.12
+AIM_BOT_PRECISION_079=1.13
+AIM_BOT_PRECISION_080=1.14
+AIM_BOT_PRECISION_081=1.01
+AIM_BOT_PRECISION_082=1.02
+AIM_BOT_PRECISION_083=1.03
+AIM_BOT_PRECISION_084=1.04
+AIM_BOT_PRECISION_085=1.05
+AIM_BOT_PRECISION_086=1.06
+AIM_BOT_PRECISION_087=1.07
+AIM_BOT_PRECISION_088=1.08
+AIM_BOT_PRECISION_089=1.09
+AIM_BOT_PRECISION_090=1.10
+AIM_BOT_PRECISION_091=1.05
+AIM_BOT_PRECISION_092=1.06
+AIM_BOT_PRECISION_093=1.07
+AIM_BOT_PRECISION_094=1.08
+AIM_BOT_PRECISION_095=1.09
+AIM_BOT_PRECISION_096=1.10
+AIM_BOT_PRECISION_097=1.11
+AIM_BOT_PRECISION_098=1.12
+AIM_BOT_PRECISION_099=1.13
+AIM_BOT_PRECISION_100=1.14
+PRECISION_X_GAIN_001=1.05
+PRECISION_Y_GAIN_002=1.03
+PRECISION_X_SCALE_003=1.06
+PRECISION_Y_SCALE_004=1.04
+PRECISION_X_CURVE_005=fast
+PRECISION_Y_CURVE_006=fast
+PRECISION_X_DEADZONE_007=0
+PRECISION_Y_DEADZONE_008=0
+PRECISION_X_SMOOTH_009=0
+PRECISION_Y_SMOOTH_010=0
+STABLE_AIM_X_011=1.07
+STABLE_AIM_Y_012=1.05
+STABLE_TRACK_X_013=1.08
+STABLE_TRACK_Y_014=1.06
+TRACKING_GAIN_X_015=1.09
+TRACKING_GAIN_Y_016=1.07
+TRACKING_SCALE_X_017=1.10
+TRACKING_SCALE_Y_018=1.08
+TRACKING_CURVE_X_019=fast
+TRACKING_CURVE_Y_020=fast
+RECOIL_COMP_X_021=1.03
+RECOIL_COMP_Y_022=1.02
+RECOIL_FILTER_X_023=on
+RECOIL_FILTER_Y_024=on
+RECOIL_SMOOTH_X_025=0
+RECOIL_SMOOTH_Y_026=0
+INPUT_MICRO_X_027=1.01
+INPUT_MICRO_Y_028=1.01
+INPUT_PRECISION_X_029=1.06
+INPUT_PRECISION_Y_030=1.05
+AIM_CONTROL_X_031=1.07
+AIM_CONTROL_Y_032=1.06
+AIM_STABILITY_X_033=1.08
+AIM_STABILITY_Y_034=1.07
+AIM_FLOW_X_035=on
+AIM_FLOW_Y_036=on
+SCOPE_X_GAIN_037=1.05
+SCOPE_Y_GAIN_038=1.03
+SCOPE_X_SCALE_039=1.06
+SCOPE_Y_SCALE_040=1.04
+SCOPE_CURVE_X_041=linear
+SCOPE_CURVE_Y_042=linear
+SCOPE_DEADZONE_X_043=0
+SCOPE_DEADZONE_Y_044=0
+SCOPE_SMOOTH_X_045=0
+SCOPE_SMOOTH_Y_046=0
+MICRO_ADJUST_X_047=enabled
+MICRO_ADJUST_Y_048=enabled
+STABILITY_FILTER_X_049=on
+STABILITY_FILTER_Y_050=on
+PRECISION_FLOW_X_051=fast
+PRECISION_FLOW_Y_052=fast
+AIM_RESPONSE_X_053=instant
+AIM_RESPONSE_Y_054=instant
+TRACK_MICRO_X_055=1.02
+TRACK_MICRO_Y_056=1.02
+RECOIL_RESPONSE_X_057=fast
+RECOIL_RESPONSE_Y_058=fast
+INPUT_SMOOTH_X_059=0
+INPUT_SMOOTH_Y_060=0
+TOUCH_GAIN_X_061=1.10
+TOUCH_GAIN_Y_062=1.08
+TOUCH_SCALE_X_063=1.05
+TOUCH_SCALE_Y_064=1.04
+TOUCH_CURVE_X_065=fast
+TOUCH_CURVE_Y_066=fast
+TOUCH_DEADZONE_X_067=0
+TOUCH_DEADZONE_Y_068=0
+TOUCH_SMOOTH_X_069=0
+TOUCH_SMOOTH_Y_070=0
+TRACKING_PRECISION_X_071=high
+TRACKING_PRECISION_Y_072=high
+STABILITY_MICRO_X_073=enabled
+STABILITY_MICRO_Y_074=enabled
+FOLLOW_CONTROL_X_075=on
+FOLLOW_CONTROL_Y_076=on
+SNAP_ADJUST_X_077=off
+SNAP_ADJUST_Y_078=off
+DRAG_CONTROL_X_079=0
+DRAG_CONTROL_Y_080=0
+FRICTION_X_081=1
+FRICTION_Y_082=1
+PRECISION_LEVEL_X_083=high
+PRECISION_LEVEL_Y_084=high
+MICRO_CONTROL_X_085=enabled
+MICRO_CONTROL_Y_086=enabled
+SCOPE_PRECISION_X_087=1.07
+SCOPE_PRECISION_Y_088=1.06
+AIM_CORRECTION_X_089=1.05
+AIM_CORRECTION_Y_090=1.04
+TRACKING_ASSIST_X_091=1.08
+TRACKING_ASSIST_Y_092=1.07
+RECOIL_ASSIST_X_093=1.03
+RECOIL_ASSIST_Y_094=1.02
+INPUT_ASSIST_X_095=1.06
+INPUT_ASSIST_Y_096=1.05
+SCOPE_ASSIST_X_097=1.07
+SCOPE_ASSIST_Y_098=1.06
+PRECISION_ASSIST_X_099=1.08
+PRECISION_ASSIST_Y_100=1.07
+AIM_TRACK_X_101=1.05
+AIM_TRACK_Y_102=1.04
+AIM_CONTROL_X_103=1.06
+AIM_CONTROL_Y_104=1.05
+PRECISION_LOCK_X_105=1.07
+PRECISION_LOCK_Y_106=1.06
+STABLE_TRACK_X_107=1.08
+STABLE_TRACK_Y_108=1.07
+SMOOTH_AIM_X_109=1.09
+SMOOTH_AIM_Y_110=1.08
+MICRO_ADJUST_X_111=enabled
+MICRO_ADJUST_Y_112=enabled
+INPUT_CORRECTION_X_113=1.03
+INPUT_CORRECTION_Y_114=1.02
+TRACK_FLOW_X_115=fast
+TRACK_FLOW_Y_116=fast
+AIM_MICRO_X_117=1.01
+AIM_MICRO_Y_118=1.01
+RECOIL_CONTROL_X_119=1.05
+RECOIL_CONTROL_Y_120=1.04
+TOUCH_ASSIST_X_121=1.06
+TOUCH_ASSIST_Y_122=1.05
+SCOPE_LOCK_X_123=1.07
+SCOPE_LOCK_Y_124=1.06
+PRECISION_FLOW_X_125=high
+PRECISION_FLOW_Y_126=high
+STABILITY_CONTROL_X_127=enabled
+STABILITY_CONTROL_Y_128=enabled
+FOLLOW_ASSIST_X_129=on
+FOLLOW_ASSIST_Y_130=on
+SNAP_CONTROL_X_131=off
+SNAP_CONTROL_Y_132=off
+DRAG_CONTROL_X_133=0
+DRAG_CONTROL_Y_134=0
+FRICTION_CONTROL_X_135=1
+FRICTION_CONTROL_Y_136=1
+TRACKING_LEVEL_X_137=high
+TRACKING_LEVEL_Y_138=high
+MICRO_CONTROL_X_139=enabled
+MICRO_CONTROL_Y_140=enabled
+SCOPE_ASSIST_X_141=1.07
+SCOPE_ASSIST_Y_142=1.06
+AIM_CORRECTION_X_143=1.05
+AIM_CORRECTION_Y_144=1.04
+TRACKING_ASSIST_X_145=1.08
+TRACKING_ASSIST_Y_146=1.07
+RECOIL_ASSIST_X_147=1.03
+RECOIL_ASSIST_Y_148=1.02
+INPUT_ASSIST_X_149=1.06
+INPUT_ASSIST_Y_150=1.05
+SCOPE_ASSIST_X_151=1.07
+SCOPE_ASSIST_Y_152=1.06
+PRECISION_ASSIST_X_153=1.08
+PRECISION_ASSIST_Y_154=1.07
+MICRO_ADJUST_X_155=enabled
+MICRO_ADJUST_Y_156=enabled
+AIM_RESPONSE_X_157=instant
+AIM_RESPONSE_Y_158=instant
+TRACK_MICRO_X_159=1.02
+TRACK_MICRO_Y_160=1.02
+RECOIL_RESPONSE_X_161=fast
+RECOIL_RESPONSE_Y_162=fast
+INPUT_SMOOTH_X_163=0
+INPUT_SMOOTH_Y_164=0
+TOUCH_GAIN_X_165=1.10
+TOUCH_GAIN_Y_166=1.08
+TOUCH_SCALE_X_167=1.05
+TOUCH_SCALE_Y_168=1.04
+TOUCH_CURVE_X_169=fast
+TOUCH_CURVE_Y_170=fast
+TOUCH_DEADZONE_X_171=0
+TOUCH_DEADZONE_Y_172=0
+TOUCH_SMOOTH_X_173=0
+TOUCH_SMOOTH_Y_174=0
+TRACKING_PRECISION_X_175=high
+TRACKING_PRECISION_Y_176=high
+STABILITY_MICRO_X_177=enabled
+STABILITY_MICRO_Y_178=enabled
+FOLLOW_CONTROL_X_179=on
+FOLLOW_CONTROL_Y_180=on
+SNAP_ADJUST_X_181=off
+SNAP_ADJUST_Y_182=off
+DRAG_CONTROL_X_183=0
+DRAG_CONTROL_Y_184=0
+FRICTION_X_185=1
+FRICTION_Y_186=1
+PRECISION_LEVEL_X_187=high
+PRECISION_LEVEL_Y_188=high
+MICRO_CONTROL_X_189=enabled
+MICRO_CONTROL_Y_190=enabled
+SCOPE_PRECISION_X_191=1.07
+SCOPE_PRECISION_Y_192=1.06
+AIM_CORRECTION_X_193=1.05
+AIM_CORRECTION_Y_194=1.04
+TRACKING_ASSIST_X_195=1.08
+TRACKING_ASSIST_Y_196=1.07
+RECOIL_ASSIST_X_197=1.03
+RECOIL_ASSIST_Y_198=1.02
+INPUT_ASSIST_X_199=1.06
+INPUT_ASSIST_Y_200=1.05
+XIT_SENS_X_001=1.05
+XIT_SENS_Y_002=1.03
+XIT_SENS_X_003=1.06
+XIT_SENS_Y_004=1.04
+XIT_GAIN_X_005=1.07
+XIT_GAIN_Y_006=1.05
+XIT_SCALE_X_007=1.08
+XIT_SCALE_Y_008=1.06
+XIT_CURVE_X_009=fast
+XIT_CURVE_Y_010=fast
+XIT_DEADZONE_X_011=0
+XIT_DEADZONE_Y_012=0
+XIT_SMOOTH_X_013=0
+XIT_SMOOTH_Y_014=0
+XIT_MICRO_X_015=1.01
+XIT_MICRO_Y_016=1.01
+XIT_PRECISION_X_017=1.06
+XIT_PRECISION_Y_018=1.05
+XIT_STABILITY_X_019=1.08
+XIT_STABILITY_Y_020=1.07
+XIT_FLOW_X_021=fast
+XIT_FLOW_Y_022=fast
+XIT_RESPONSE_X_023=instant
+XIT_RESPONSE_Y_024=instant
+XIT_FOLLOW_X_025=on
+XIT_FOLLOW_Y_026=on
+XIT_SNAP_X_027=off
+XIT_SNAP_Y_028=off
+XIT_DRAG_X_029=0
+XIT_DRAG_Y_030=0
+XIT_FRICTION_X_031=1
+XIT_FRICTION_Y_032=1
+XIT_LEVEL_X_033=high
+XIT_LEVEL_Y_034=high
+XIT_ASSIST_X_035=enabled
+XIT_ASSIST_Y_036=enabled
+XIT_TRACK_X_037=1.07
+XIT_TRACK_Y_038=1.06
+XIT_CORRECTION_X_039=1.05
+XIT_CORRECTION_Y_040=1.04
+XIT_AIM_X_041=1.08
+XIT_AIM_Y_042=1.07
+XIT_CONTROL_X_043=1.09
+XIT_CONTROL_Y_044=1.08
+XIT_SCOPE_X_045=1.07
+XIT_SCOPE_Y_046=1.06
+XIT_MICRO_ADJUST_X_047=enabled
+XIT_MICRO_ADJUST_Y_048=enabled
+XIT_TRACKING_X_049=high
+XIT_TRACKING_Y_050=high
+XIT_RECOIL_X_051=1.03
+XIT_RECOIL_Y_052=1.02
+XIT_INPUT_X_053=1.06
+XIT_INPUT_Y_054=1.05
+XIT_SMOOTHNESS_X_055=0
+XIT_SMOOTHNESS_Y_056=0
+XIT_GAIN_CURVE_X_057=fast
+XIT_GAIN_CURVE_Y_058=fast
+XIT_PRECISION_FLOW_X_059=high
+XIT_PRECISION_FLOW_Y_060=high
+XIT_STABILITY_ASSIST_X_061=enabled
+XIT_STABILITY_ASSIST_Y_062=enabled
+XIT_FOLLOW_ASSIST_X_063=on
+XIT_FOLLOW_ASSIST_Y_064=on
+XIT_SNAP_CONTROL_X_065=off
+XIT_SNAP_CONTROL_Y_066=off
+XIT_DRAG_CONTROL_X_067=0
+XIT_DRAG_CONTROL_Y_068=0
+XIT_FRICTION_CONTROL_X_069=1
+XIT_FRICTION_CONTROL_Y_070=1
+XIT_LEVEL_CONTROL_X_071=high
+XIT_LEVEL_CONTROL_Y_072=high
+XIT_MICRO_CONTROL_X_073=enabled
+XIT_MICRO_CONTROL_Y_074=enabled
+XIT_SCOPE_PRECISION_X_075=1.07
+XIT_SCOPE_PRECISION_Y_076=1.06
+XIT_CORRECTION_CONTROL_X_077=1.05
+XIT_CORRECTION_CONTROL_Y_078=1.04
+XIT_TRACK_ASSIST_X_079=1.08
+XIT_TRACK_ASSIST_Y_080=1.07
+XIT_RECOIL_ASSIST_X_081=1.03
+XIT_RECOIL_ASSIST_Y_082=1.02
+XIT_INPUT_ASSIST_X_083=1.06
+XIT_INPUT_ASSIST_Y_084=1.05
+XIT_SCOPE_ASSIST_X_085=1.07
+XIT_SCOPE_ASSIST_Y_086=1.06
+XIT_PRECISION_ASSIST_X_087=1.08
+XIT_PRECISION_ASSIST_Y_088=1.07
+XIT_MICRO_CONTROL_X_089=enabled
+XIT_MICRO_CONTROL_Y_090=enabled
+XIT_AIM_RESPONSE_X_091=instant
+XIT_AIM_RESPONSE_Y_092=instant
+XIT_TRACK_MICRO_X_093=1.02
+XIT_TRACK_MICRO_Y_094=1.02
+XIT_RECOIL_RESPONSE_X_095=fast
+XIT_RECOIL_RESPONSE_Y_096=fast
+XIT_INPUT_SMOOTH_X_097=0
+XIT_INPUT_SMOOTH_Y_098=0
+XIT_TOUCH_GAIN_X_099=1.10
+XIT_TOUCH_GAIN_Y_100=1.08
+XIT_TOUCH_SCALE_X_101=1.05
+XIT_TOUCH_SCALE_Y_102=1.04
+XIT_TOUCH_CURVE_X_103=fast
+XIT_TOUCH_CURVE_Y_104=fast
+XIT_TOUCH_DEADZONE_X_105=0
+XIT_TOUCH_DEADZONE_Y_106=0
+XIT_TOUCH_SMOOTH_X_107=0
+XIT_TOUCH_SMOOTH_Y_108=0
+XIT_TRACKING_PRECISION_X_109=high
+XIT_TRACKING_PRECISION_Y_110=high
+XIT_STABILITY_MICRO_X_111=enabled
+XIT_STABILITY_MICRO_Y_112=enabled
+XIT_FOLLOW_CONTROL_X_113=on
+XIT_FOLLOW_CONTROL_Y_114=on
+XIT_SNAP_ADJUST_X_115=off
+XIT_SNAP_ADJUST_Y_116=off
+XIT_DRAG_CONTROL_X_117=0
+XIT_DRAG_CONTROL_Y_118=0
+XIT_FRICTION_X_119=1
+XIT_FRICTION_Y_120=1
+XIT_PRECISION_LEVEL_X_121=high
+XIT_PRECISION_LEVEL_Y_122=high
+XIT_MICRO_CONTROL_X_123=enabled
+XIT_MICRO_CONTROL_Y_124=enabled
+XIT_SCOPE_PRECISION_X_125=1.07
+XIT_SCOPE_PRECISION_Y_126=1.06
+XIT_AIM_CORRECTION_X_127=1.05
+XIT_AIM_CORRECTION_Y_128=1.04
+XIT_TRACKING_ASSIST_X_129=1.08
+XIT_TRACKING_ASSIST_Y_130=1.07
+XIT_RECOIL_ASSIST_X_131=1.03
+XIT_RECOIL_ASSIST_Y_132=1.02
+XIT_INPUT_ASSIST_X_133=1.06
+XIT_INPUT_ASSIST_Y_134=1.05
+XIT_SCOPE_ASSIST_X_135=1.07
+XIT_SCOPE_ASSIST_Y_136=1.06
+XIT_PRECISION_ASSIST_X_137=1.08
+XIT_PRECISION_ASSIST_Y_138=1.07
+XIT_MICRO_ADJUST_X_139=enabled
+XIT_MICRO_ADJUST_Y_140=enabled
+XIT_AIM_RESPONSE_X_141=instant
+XIT_AIM_RESPONSE_Y_142=instant
+XIT_TRACK_MICRO_X_143=1.02
+XIT_TRACK_MICRO_Y_144=1.02
+XIT_RECOIL_RESPONSE_X_145=fast
+XIT_RECOIL_RESPONSE_Y_146=fast
+XIT_INPUT_SMOOTH_X_147=0
+XIT_INPUT_SMOOTH_Y_148=0
+XIT_TOUCH_GAIN_X_149=1.11
+XIT_TOUCH_GAIN_Y_150=1.09
+XIT_TOUCH_SCALE_X_151=1.06
+XIT_TOUCH_SCALE_Y_152=1.05
+XIT_TOUCH_CURVE_X_153=fast
+XIT_TOUCH_CURVE_Y_154=fast
+XIT_TOUCH_DEADZONE_X_155=0
+XIT_TOUCH_DEADZONE_Y_156=0
+XIT_TOUCH_SMOOTH_X_157=0
+XIT_TOUCH_SMOOTH_Y_158=0
+XIT_TRACKING_PRECISION_X_159=high
+XIT_TRACKING_PRECISION_Y_160=high
+XIT_STABILITY_MICRO_X_161=enabled
+XIT_STABILITY_MICRO_Y_162=enabled
+XIT_FOLLOW_CONTROL_X_163=on
+XIT_FOLLOW_CONTROL_Y_164=on
+XIT_SNAP_ADJUST_X_165=off
+XIT_SNAP_ADJUST_Y_166=off
+XIT_DRAG_CONTROL_X_167=0
+XIT_DRAG_CONTROL_Y_168=0
+XIT_FRICTION_X_169=1
+XIT_FRICTION_Y_170=1
+XIT_PRECISION_LEVEL_X_171=high
+XIT_PRECISION_LEVEL_Y_172=high
+XIT_MICRO_CONTROL_X_173=enabled
+XIT_MICRO_CONTROL_Y_174=enabled
+XIT_SCOPE_PRECISION_X_175=1.08
+XIT_SCOPE_PRECISION_Y_176=1.07
+XIT_AIM_CORRECTION_X_177=1.06
+XIT_AIM_CORRECTION_Y_178=1.05
+XIT_TRACKING_ASSIST_X_179=1.09
+XIT_TRACKING_ASSIST_Y_180=1.08
+XIT_RECOIL_ASSIST_X_181=1.04
+XIT_RECOIL_ASSIST_Y_182=1.03
+XIT_INPUT_ASSIST_X_183=1.07
+XIT_INPUT_ASSIST_Y_184=1.06
+XIT_SCOPE_ASSIST_X_185=1.08
+XIT_SCOPE_ASSIST_Y_186=1.07
+XIT_PRECISION_ASSIST_X_187=1.09
+XIT_PRECISION_ASSIST_Y_188=1.08
+XIT_MICRO_ADJUST_X_189=enabled
+XIT_MICRO_ADJUST_Y_190=enabled
+XIT_AIM_RESPONSE_X_191=instant
+XIT_AIM_RESPONSE_Y_192=instant
+XIT_TRACK_MICRO_X_193=1.03
+XIT_TRACK_MICRO_Y_194=1.03
+XIT_RECOIL_RESPONSE_X_195=fast
+XIT_RECOIL_RESPONSE_Y_196=fast
+XIT_INPUT_SMOOTH_X_197=0
+XIT_INPUT_SMOOTH_Y_198=0
+XIT_TOUCH_GAIN_X_199=1.12
+XIT_TOUCH_GAIN_Y_200=1.10
+XIT_TOUCH_SCALE_X_201=1.07
+XIT_TOUCH_SCALE_Y_202=1.06
+XIT_TOUCH_CURVE_X_203=fast
+XIT_TOUCH_CURVE_Y_204=fast
+XIT_TOUCH_DEADZONE_X_205=0
+XIT_TOUCH_DEADZONE_Y_206=0
+XIT_TOUCH_SMOOTH_X_207=0
+XIT_TOUCH_SMOOTH_Y_208=0
+XIT_TRACKING_PRECISION_X_209=high
+XIT_TRACKING_PRECISION_Y_210=high
+XIT_STABILITY_MICRO_X_211=enabled
+XIT_STABILITY_MICRO_Y_212=enabled
+XIT_FOLLOW_CONTROL_X_213=on
+XIT_FOLLOW_CONTROL_Y_214=on
+XIT_SNAP_ADJUST_X_215=off
+XIT_SNAP_ADJUST_Y_216=off
+XIT_DRAG_CONTROL_X_217=0
+XIT_DRAG_CONTROL_Y_218=0
+XIT_FRICTION_X_219=1
+XIT_FRICTION_Y_220=1
+XIT_PRECISION_LEVEL_X_221=high
+XIT_PRECISION_LEVEL_Y_222=high
+XIT_MICRO_CONTROL_X_223=enabled
+XIT_MICRO_CONTROL_Y_224=enabled
+XIT_SCOPE_PRECISION_X_225=1.09
+XIT_SCOPE_PRECISION_Y_226=1.08
+XIT_AIM_CORRECTION_X_227=1.07
+XIT_AIM_CORRECTION_Y_228=1.06
+XIT_TRACKING_ASSIST_X_229=1.10
+XIT_TRACKING_ASSIST_Y_230=1.09
+XIT_RECOIL_ASSIST_X_231=1.05
+XIT_RECOIL_ASSIST_Y_232=1.04
+XIT_INPUT_ASSIST_X_233=1.08
+XIT_INPUT_ASSIST_Y_234=1.07
+XIT_SCOPE_ASSIST_X_235=1.09
+XIT_SCOPE_ASSIST_Y_236=1.08
+XIT_PRECISION_ASSIST_X_237=1.10
+XIT_PRECISION_ASSIST_Y_238=1.09
+XIT_MICRO_ADJUST_X_239=enabled
+XIT_MICRO_ADJUST_Y_240=enabled
+XIT_AIM_RESPONSE_X_241=instant
+XIT_AIM_RESPONSE_Y_242=instant
+XIT_TRACK_MICRO_X_243=1.04
+XIT_TRACK_MICRO_Y_244=1.04
+XIT_RECOIL_RESPONSE_X_245=fast
+XIT_RECOIL_RESPONSE_Y_246=fast
+XIT_INPUT_SMOOTH_X_247=0
+XIT_INPUT_SMOOTH_Y_248=0
+XIT_TOUCH_GAIN_X_249=1.13
+XIT_TOUCH_GAIN_Y_250=1.11
+XIT_TOUCH_SCALE_X_251=1.08
+XIT_TOUCH_SCALE_Y_252=1.07
+XIT_TOUCH_CURVE_X_253=fast
+XIT_TOUCH_CURVE_Y_254=fast
+XIT_TOUCH_DEADZONE_X_255=0
+XIT_TOUCH_DEADZONE_Y_256=0
+XIT_TOUCH_SMOOTH_X_257=0
+XIT_TOUCH_SMOOTH_Y_258=0
+XIT_TRACKING_PRECISION_X_259=high
+XIT_TRACKING_PRECISION_Y_260=high
+XIT_STABILITY_MICRO_X_261=enabled
+XIT_STABILITY_MICRO_Y_262=enabled
+XIT_FOLLOW_CONTROL_X_263=on
+XIT_FOLLOW_CONTROL_Y_264=on
+XIT_SNAP_ADJUST_X_265=off
+XIT_SNAP_ADJUST_Y_266=off
+XIT_DRAG_CONTROL_X_267=0
+XIT_DRAG_CONTROL_Y_268=0
+XIT_FRICTION_X_269=1
+XIT_FRICTION_Y_270=1
+XIT_PRECISION_LEVEL_X_271=high
+XIT_PRECISION_LEVEL_Y_272=high
+XIT_MICRO_CONTROL_X_273=enabled
+XIT_MICRO_CONTROL_Y_274=enabled
+XIT_SCOPE_PRECISION_X_275=1.10
+XIT_SCOPE_PRECISION_Y_276=1.09
+XIT_AIM_CORRECTION_X_277=1.08
+XIT_AIM_CORRECTION_Y_278=1.07
+XIT_TRACKING_ASSIST_X_279=1.11
+XIT_TRACKING_ASSIST_Y_280=1.10
+XIT_RECOIL_ASSIST_X_281=1.06
+XIT_RECOIL_ASSIST_Y_282=1.05
+XIT_INPUT_ASSIST_X_283=1.09
+XIT_INPUT_ASSIST_Y_284=1.08
+XIT_SCOPE_ASSIST_X_285=1.10
+XIT_SCOPE_ASSIST_Y_286=1.09
+XIT_PRECISION_ASSIST_X_287=1.11
+XIT_PRECISION_ASSIST_Y_288=1.10
+XIT_MICRO_ADJUST_X_289=enabled
+XIT_MICRO_ADJUST_Y_290=enabled
+XIT_AIM_RESPONSE_X_291=instant
+XIT_AIM_RESPONSE_Y_292=instant
+XIT_TRACK_MICRO_X_293=1.05
+XIT_TRACK_MICRO_Y_294=1.05
+XIT_RECOIL_RESPONSE_X_295=fast
+XIT_RECOIL_RESPONSE_Y_296=fast
+XIT_INPUT_SMOOTH_X_297=0
+XIT_INPUT_SMOOTH_Y_298=0
+XIT_TOUCH_GAIN_X_299=1.14
+XIT_TOUCH_GAIN_Y_300=1.12
+track.manual.gain.x.001=1.01
+track.manual.gain.y.002=1.01
+track.manual.scale.x.003=1.02
+track.manual.scale.y.004=1.02
+track.manual.curve.x.005=linear
+track.manual.curve.y.006=linear
+track.manual.deadzone.x.007=0
+track.manual.deadzone.y.008=0
+track.manual.smooth.x.009=0
+track.manual.smooth.y.010=0
+track.manual.friction.x.011=1
+track.manual.friction.y.012=1
+track.manual.response.x.013=fast
+track.manual.response.y.014=fast
+track.manual.micro.x.015=enabled
+track.manual.micro.y.016=enabled
+track.manual.stability.x.017=high
+track.manual.stability.y.018=high
+track.manual.follow.x.019=on
+track.manual.follow.y.020=on
+track.manual.precision.x.021=1.03
+track.manual.precision.y.022=1.03
+track.manual.gain.x.023=1.04
+track.manual.gain.y.024=1.04
+track.manual.scale.x.025=1.05
+track.manual.scale.y.026=1.05
+track.manual.curve.x.027=soft
+track.manual.curve.y.028=soft
+track.manual.deadzone.x.029=0
+track.manual.deadzone.y.030=0
+track.manual.smooth.x.031=0
+track.manual.smooth.y.032=0
+track.manual.friction.x.033=1
+track.manual.friction.y.034=1
+track.manual.response.x.035=fast
+track.manual.response.y.036=fast
+track.manual.micro.x.037=enabled
+track.manual.micro.y.038=enabled
+track.manual.stability.x.039=high
+track.manual.stability.y.040=high
+track.manual.follow.x.041=on
+track.manual.follow.y.042=on
+track.manual.precision.x.043=1.06
+track.manual.precision.y.044=1.06
+track.manual.gain.x.045=1.07
+track.manual.gain.y.046=1.07
+track.manual.scale.x.047=1.08
+track.manual.scale.y.048=1.08
+track.manual.curve.x.049=balanced
+track.manual.curve.y.050=balanced
+track.manual.deadzone.x.051=0
+track.manual.deadzone.y.052=0
+track.manual.smooth.x.053=0
+track.manual.smooth.y.054=0
+track.manual.friction.x.055=1
+track.manual.friction.y.056=1
+track.manual.response.x.057=instant
+track.manual.response.y.058=instant
+track.manual.micro.x.059=enabled
+track.manual.micro.y.060=enabled
+track.manual.stability.x.061=high
+track.manual.stability.y.062=high
+track.manual.follow.x.063=on
+track.manual.follow.y.064=on
+track.manual.precision.x.065=1.09
+track.manual.precision.y.066=1.09
+track.manual.gain.x.067=1.10
+track.manual.gain.y.068=1.10
+track.manual.scale.x.069=1.11
+track.manual.scale.y.070=1.11
+track.manual.curve.x.071=balanced
+track.manual.curve.y.072=balanced
+track.manual.deadzone.x.073=0
+track.manual.deadzone.y.074=0
+track.manual.smooth.x.075=0
+track.manual.smooth.y.076=0
+track.manual.friction.x.077=1
+track.manual.friction.y.078=1
+track.manual.response.x.079=instant
+track.manual.response.y.080=instant
+track.manual.micro.x.081=enabled
+track.manual.micro.y.082=enabled
+track.manual.stability.x.083=high
+track.manual.stability.y.084=high
+track.manual.follow.x.085=on
+track.manual.follow.y.086=on
+track.manual.precision.x.087=1.12
+track.manual.precision.y.088=1.12
+track.manual.gain.x.089=1.13
+track.manual.gain.y.090=1.13
+track.manual.scale.x.091=1.14
+track.manual.scale.y.092=1.14
+track.manual.curve.x.093=fast
+track.manual.curve.y.094=fast
+track.manual.deadzone.x.095=0
+track.manual.deadzone.y.096=0
+track.manual.smooth.x.097=0
+track.manual.smooth.y.098=0
+track.manual.friction.x.099=1
+track.manual.friction.y.100=1
+track.manual.gain.x.101=1.15
+track.manual.gain.y.102=1.15
+track.manual.scale.x.103=1.16
+track.manual.scale.y.104=1.16
+track.manual.curve.x.105=soft
+track.manual.curve.y.106=soft
+track.manual.deadzone.x.107=0
+track.manual.deadzone.y.108=0
+track.manual.smooth.x.109=0
+track.manual.smooth.y.110=0
+track.manual.friction.x.111=1
+track.manual.friction.y.112=1
+track.manual.response.x.113=instant
+track.manual.response.y.114=instant
+track.manual.micro.x.115=enabled
+track.manual.micro.y.116=enabled
+track.manual.stability.x.117=high
+track.manual.stability.y.118=high
+track.manual.follow.x.119=on
+track.manual.follow.y.120=on
+track.manual.precision.x.121=1.17
+track.manual.precision.y.122=1.17
+track.manual.gain.x.123=1.18
+track.manual.gain.y.124=1.18
+track.manual.scale.x.125=1.19
+track.manual.scale.y.126=1.19
+track.manual.curve.x.127=balanced
+track.manual.curve.y.128=balanced
+track.manual.deadzone.x.129=0
+track.manual.deadzone.y.130=0
+track.manual.smooth.x.131=0
+track.manual.smooth.y.132=0
+track.manual.friction.x.133=1
+track.manual.friction.y.134=1
+track.manual.response.x.135=fast
+track.manual.response.y.136=fast
+track.manual.micro.x.137=enabled
+track.manual.micro.y.138=enabled
+track.manual.stability.x.139=high
+track.manual.stability.y.140=high
+track.manual.follow.x.141=on
+track.manual.follow.y.142=on
+track.manual.precision.x.143=1.20
+track.manual.precision.y.144=1.20
+track.manual.gain.x.145=1.21
+track.manual.gain.y.146=1.21
+track.manual.scale.x.147=1.22
+track.manual.scale.y.148=1.22
+track.manual.curve.x.149=fast
+track.manual.curve.y.150=fast
+track.manual.deadzone.x.151=0
+track.manual.deadzone.y.152=0
+track.manual.smooth.x.153=0
+track.manual.smooth.y.154=0
+track.manual.friction.x.155=1
+track.manual.friction.y.156=1
+track.manual.response.x.157=instant
+track.manual.response.y.158=instant
+track.manual.micro.x.159=enabled
+track.manual.micro.y.160=enabled
+track.manual.stability.x.161=high
+track.manual.stability.y.162=high
+track.manual.follow.x.163=on
+track.manual.follow.y.164=on
+track.manual.precision.x.165=1.23
+track.manual.precision.y.166=1.23
+track.manual.gain.x.167=1.24
+track.manual.gain.y.168=1.24
+track.manual.scale.x.169=1.25
+track.manual.scale.y.170=1.25
+track.manual.curve.x.171=balanced
+track.manual.curve.y.172=balanced
+track.manual.deadzone.x.173=0
+track.manual.deadzone.y.174=0
+track.manual.smooth.x.175=0
+track.manual.smooth.y.176=0
+track.manual.friction.x.177=1
+track.manual.friction.y.178=1
+track.manual.response.x.179=fast
+track.manual.response.y.180=fast
+track.manual.micro.x.181=enabled
+track.manual.micro.y.182=enabled
+track.manual.stability.x.
+track.manual.gain.x.201=1.29
+track.manual.gain.y.202=1.29
+track.manual.scale.x.203=1.30
+track.manual.scale.y.204=1.30
+track.manual.curve.x.205=balanced
+track.manual.curve.y.206=balanced
+track.manual.deadzone.x.207=0
+track.manual.deadzone.y.208=0
+track.manual.smooth.x.209=0
+track.manual.smooth.y.210=0
+track.manual.friction.x.211=1
+track.manual.friction.y.212=1
+track.manual.response.x.213=instant
+track.manual.response.y.214=instant
+track.manual.micro.x.215=enabled
+track.manual.micro.y.216=enabled
+track.manual.stability.x.217=high
+track.manual.stability.y.218=high
+track.manual.follow.x.219=on
+track.manual.follow.y.220=on
+track.manual.precision.x.221=1.31
+track.manual.precision.y.222=1.31
+track.manual.gain.x.223=1.32
+track.manual.gain.y.224=1.32
+track.manual.scale.x.225=1.33
+track.manual.scale.y.226=1.33
+track.manual.curve.x.227=fast
+track.manual.curve.y.228=fast
+track.manual.deadzone.x.229=0
+track.manual.deadzone.y.230=0
+track.manual.smooth.x.231=0
+track.manual.smooth.y.232=0
+track.manual.friction.x.233=1
+track.manual.friction.y.234=1
+track.manual.response.x.235=instant
+track.manual.response.y.236=instant
+track.manual.micro.x.237=enabled
+track.manual.micro.y.238=enabled
+track.manual.stability.x.239=high
+track.manual.stability.y.240=high
+track.manual.follow.x.241=on
+track.manual.follow.y.242=on
+track.manual.precision.x.243=1.34
+track.manual.precision.y.244=1.34
+track.manual.gain.x.245=1.35
+track.manual.gain.y.246=1.35
+track.manual.scale.x.247=1.36
+track.manual.scale.y.248=1.36
+track.manual.curve.x.249=soft
+track.manual.curve.y.250=soft
+track.manual.deadzone.x.251=0
+track.manual.deadzone.y.252=0
+track.manual.smooth.x.253=0
+track.manual.smooth.y.254=0
+track.manual.friction.x.255=1
+track.manual.friction.y.256=1
+track.manual.response.x.257=fast
+track.manual.response.y.258=fast
+track.manual.micro.x.259=enabled
+track.manual.micro.y.260=enabled
+track.manual.stability.x.261=high
+track.manual.stability.y.262=high
+track.manual.follow.x.263=on
+track.manual.follow.y.264=on
+track.manual.precision.x.265=1.37
+track.manual.precision.y.266=1.37
+track.manual.gain.x.267=1.38
+track.manual.gain.y.268=1.38
+track.manual.scale.x.269=1.39
+track.manual.scale.y.270=1.39
+track.manual.curve.x.271=balanced
+track.manual.curve.y.272=balanced
+track.manual.deadzone.x.273=0
+track.manual.deadzone.y.274=0
+track.manual.smooth.x.275=0
+track.manual.smooth.y.276=0
+track.manual.friction.x.277=1
+track.manual.friction.y.278=1
+track.manual.response.x.279=instant
+track.manual.response.y.280=instant
+track.manual.micro.x.281=enabled
+track.manual.micro.y.282=enabled
+track.manual.stability.x.283=high
+track.manual.stability.y.284=high
+track.manual.follow.x.285=on
+track.manual.follow.y.286=on
+track.manual.precision.x.287=1.40
+track.manual.precision.y.288=1.40
+track.manual.gain.x.289=1.41
+track.manual.gain.y.290=1.41
+track.manual.scale.x.291=1.42
+track.manual.scale.y.292=1.42
+track.manual.curve.x.293=fast
+track.manual.curve.y.294=fast
+track.manual.deadzone.x.295=0
+track.manual.deadzone.y.296=0
+track.manual.smooth.x.297=0
+track.manual.smooth.y.298=0
+track.manual.friction.x.299=1
+track.manual.friction.y.300=1
+sens.optimize.base.001=1.00
+sens.optimize.base.002=1.01
+sens.optimize.base.003=1.02
+sens.optimize.base.004=1.03
+sens.optimize.base.005=1.04
+sens.optimize.base.006=1.05
+sens.optimize.base.007=1.06
+sens.optimize.base.008=1.07
+sens.optimize.base.009=1.08
+sens.optimize.base.010=1.09
+sens.optimize.x.gain.011=1.00
+sens.optimize.x.gain.012=1.01
+sens.optimize.x.gain.013=1.02
+sens.optimize.x.gain.014=1.03
+sens.optimize.x.gain.015=1.04
+sens.optimize.x.gain.016=1.05
+sens.optimize.x.gain.017=1.06
+sens.optimize.x.gain.018=1.07
+sens.optimize.x.gain.019=1.08
+sens.optimize.x.gain.020=1.09
+sens.optimize.y.gain.021=1.00
+sens.optimize.y.gain.022=1.01
+sens.optimize.y.gain.023=1.02
+sens.optimize.y.gain.024=1.03
+sens.optimize.y.gain.025=1.04
+sens.optimize.y.gain.026=1.05
+sens.optimize.y.gain.027=1.06
+sens.optimize.y.gain.028=1.07
+sens.optimize.y.gain.029=1.08
+sens.optimize.y.gain.030=1.09
+sens.optimize.scale.x.031=1.00
+sens.optimize.scale.x.032=1.01
+sens.optimize.scale.x.033=1.02
+sens.optimize.scale.x.034=1.03
+sens.optimize.scale.x.035=1.04
+sens.optimize.scale.x.036=1.05
+sens.optimize.scale.x.037=1.06
+sens.optimize.scale.x.038=1.07
+sens.optimize.scale.x.039=1.08
+sens.optimize.scale.x.040=1.09
+sens.optimize.scale.y.041=1.00
+sens.optimize.scale.y.042=1.01
+sens.optimize.scale.y.043=1.02
+sens.optimize.scale.y.044=1.03
+sens.optimize.scale.y.045=1.04
+sens.optimize.scale.y.046=1.05
+sens.optimize.scale.y.047=1.06
+sens.optimize.scale.y.048=1.07
+sens.optimize.scale.y.049=1.08
+sens.optimize.scale.y.050=1.09
+sens.optimize.curve.x.051=linear
+sens.optimize.curve.y.052=linear
+sens.optimize.curve.x.053=soft
+sens.optimize.curve.y.054=soft
+sens.optimize.curve.x.055=balanced
+sens.optimize.curve.y.056=balanced
+sens.optimize.curve.x.057=fast
+sens.optimize.curve.y.058=fast
+sens.optimize.curve.x.059=balanced
+sens.optimize.curve.y.060=balanced
+sens.optimize.deadzone.x.061=0
+sens.optimize.deadzone.y.062=0
+sens.optimize.deadzone.x.063=0
+sens.optimize.deadzone.y.064=0
+sens.optimize.deadzone.x.065=0
+sens.optimize.deadzone.y.066=0
+sens.optimize.deadzone.x.067=0
+sens.optimize.deadzone.y.068=0
+sens.optimize.deadzone.x.069=0
+sens.optimize.deadzone.y.070=0
+sens.optimize.smooth.x.071=0
+sens.optimize.smooth.y.072=0
+sens.optimize.smooth.x.073=0
+sens.optimize.smooth.y.074=0
+sens.optimize.smooth.x.075=0
+sens.optimize.smooth.y.076=0
+sens.optimize.smooth.x.077=0
+sens.optimize.smooth.y.078=0
+sens.optimize.smooth.x.079=0
+sens.optimize.smooth.y.080=0
+sens.optimize.friction.x.081=1
+sens.optimize.friction.y.082=1
+sens.optimize.friction.x.083=1
+sens.optimize.friction.y.084=1
+sens.optimize.friction.x.085=1
+sens.optimize.friction.y.086=1
+sens.optimize.friction.x.087=1
+sens.optimize.friction.y.088=1
+sens.optimize.friction.x.089=1
+sens.optimize.friction.y.090=1
+sens.optimize.precision.091=1.05
+sens.optimize.precision.092=1.06
+sens.optimize.precision.093=1.07
+sens.optimize.precision.094=1.08
+sens.optimize.precision.095=1.09
+sens.optimize.precision.096=1.10
+sens.optimize.precision.097=1.11
+sens.optimize.precision.098=1.12
+sens.optimize.precision.099=1.13
+sens.optimize.precision.100=1.14
+sens.optimize.micro.101=enabled
+sens.optimize.micro.102=enabled
+sens.optimize.micro.103=enabled
+sens.optimize.micro.104=enabled
+sens.optimize.micro.105=enabled
+sens.optimize.response.106=fast
+sens.optimize.response.107=instant
+sens.optimize.response.108=fast
+sens.optimize.response.109=instant
+sens.optimize.response.110=fast
+sens.optimize.stability.111=high
+sens.optimize.stability.112=high
+sens.optimize.stability.113=high
+sens.optimize.stability.114=high
+sens.optimize.stability.115=high
+sens.optimize.follow.116=on
+sens.optimize.follow.117=on
+sens.optimize.follow.118=on
+sens.optimize.follow.119=on
+sens.optimize.follow.120=on
+sens.optimize.step.121=1.15
+sens.optimize.step.122=1.16
+sens.optimize.step.123=1.17
+sens.optimize.step.124=1.18
+sens.optimize.step.125=1.19
+sens.optimize.step.126=1.20
+sens.optimize.step.127=1.21
+sens.optimize.step.128=1.22
+sens.optimize.step.129=1.23
+sens.optimize.step.130=1.24
+sens.optimize.fine.131=1.01
+sens.optimize.fine.132=1.02
+sens.optimize.fine.133=1.03
+sens.optimize.fine.134=1.04
+sens.optimize.fine.135=1.05
+sens.optimize.fine.136=1.06
+sens.optimize.fine.137=1.07
+sens.optimize.fine.138=1.08
+sens.optimize.fine.139=1.09
+sens.optimize.fine.140=1.10
+sens.optimize.accel.141=0
+sens.optimize.accel.142=0
+sens.optimize.accel.143=0
+sens.optimize.accel.144=0
+sens.optimize.accel.145=0
+sens.optimize.lock.146=off
+sens.optimize.lock.147=off
+sens.optimize.lock.148=off
+sens.optimize.lock.149=off
+sens.optimize.lock.150=off
+sens.optimize.balance.151=neutral
+sens.optimize.balance.152=neutral
+sens.optimize.balance.153=neutral
+sens.optimize.balance.154=neutral
+sens.optimize.balance.155=neutral
+sens.optimize.range.156=short
+sens.optimize.range.157=mid
+sens.optimize.range.158=long
+sens.optimize.range.159=mid
+sens.optimize.range.160=short
+sens.optimize.profile.161=gaming
+sens.optimize.profile.162=gaming
+sens.optimize.profile.163=gaming
+sens.optimize.profile.164=gaming
+sens.optimize.profile.165=gaming
+sens.optimize.axis.mix.166=balanced
+sens.optimize.axis.mix.167=balanced
+sens.optimize.axis.mix.168=balanced
+sens.optimize.axis.mix.169=balanced
+sens.optimize.axis.mix.170=balanced
+sens.optimize.tune.171=1.25
+sens.optimize.tune.172=1.26
+sens.optimize.tune.173=1.27
+sens.optimize.tune.174=1.28
+sens.optimize.tune.175=1.29
+sens.optimize.tune.176=1.30
+sens.optimize.tune.177=1.31
+sens.optimize.tune.178=1.32
+sens.optimize.tune.179=1.33
+sens.optimize.tune.180=1.34
+sens.optimize.microstep.181=0.01
+sens.optimize.microstep.182=0.01
+sens.optimize.microstep.183=0.01
+sens.optimize.microstep.184=0.01
+sens.optimize.microstep.185=0.01
+sens.optimize.flow.186=smooth
+sens.optimize.flow.187=smooth
+sens.optimize.flow.188=smooth
+sens.optimize.flow.189=smooth
+sens.optimize.flow.190=smooth
+sens.optimize.finish.191=stable
+sens.optimize.finish.192=stable
+sens.optimize.finish.193=stable
+sens.optimize.finish.194=stable
+sens.optimize.finish.195=stable
+sens.optimize.limit.196=off
+sens.optimize.limit.197=off
+sens.optimize.limit.198=off
+sens.optimize.limit.199=off
+sens.optimize.limit.200=off
+sens.optimize.final.201=1.35
+sens.optimize.final.202=1.36
+sens.optimize.final.203=1.37
+sens.optimize.final.204=1.38
+sens.optimize.final.205=1.39
+sens.optimize.final.206=1.40
+sens.optimize.final.207=1.41
+sens.optimize.final.208=1.42
+sens.optimize.final.209=1.43
+sens.optimize.final.210=1.44
+sens.optimize.confirm.211=on
+sens.optimize.confirm.212=on
+sens.optimize.confirm.213=on
+sens.optimize.confirm.214=on
+sens.optimize.confirm.215=on
+sens.optimize.end.x.216=1.45
+sens.optimize.end.y.217=1.45
+sens.optimize.end.x.218=1.46
+sens.optimize.end.y.219=1.46
+sens.optimize.end.x.220=1.47
+sens.optimize.end.y.221=1.47
+sens.optimize.end.x.222=1.48
+sens.optimize.end.y.223=1.48
+sens.optimize.end.x.224=1.49
+sens.optimize.end.y.225=1.49
+sens.optimize.save.226=ok
+sens.optimize.save.227=ok
+sens.optimize.save.228=ok
+sens.optimize.save.229=ok
+sens.optimize.save.230=ok
+sens.optimize.ready.231=true
+sens.optimize.ready.232=true
+sens.optimize.ready.233=true
+sens.optimize.ready.234=true
+sens.optimize.ready.235=true
+sens.optimize.done.236=yes
+sens.optimize.done.237=yes
+sens.optimize.done.238=yes
+sens.optimize.done.239=yes
+sens.optimize.done.240=yes
+sens.optimize.extra.241=1.50
+sens.optimize.extra.242=1.51
+sens.optimize.extra.243=1.52
+sens.optimize.extra.244=1.53
+sens.optimize.extra.245=1.54
+sens.optimize.extra.246=1.55
+sens.optimize.extra.247=1.56
+sens.optimize.extra.248=1.57
+sens.optimize.extra.249=1.58
+sens.optimize.extra.250=1.59
+sens.optimize.wrap.251=balanced
+sens.optimize.wrap.252=balanced
+sens.optimize.wrap.253=balanced
+sens.optimize.wrap.254=balanced
+sens.optimize.wrap.255=balanced
+sens.optimize.tail.256=stable
+sens.optimize.tail.257=stable
+sens.optimize.tail.258=stable
+sens.optimize.tail.259=stable
+sens.optimize.tail.260=stable
+sens.optimize.last.261=1.60
+sens.optimize.last.262=1.61
+sens.optimize.last.263=1.62
+sens.optimize.last.264=1.63
+sens.optimize.last.265=1.64
+sens.optimize.last.266=1.65
+sens.optimize.last.267=1.66
+sens.optimize.last.268=1.67
+sens.optimize.last.269=1.68
+sens.optimize.last.270=1.69
+sens.optimize.finalize.271=done
+sens.optimize.finalize.272=done
+sens.optimize.finalize.273=done
+sens.optimize.finalize.274=done
+sens.optimize.finalize.275=done
+sens.optimize.close.276=true
+sens.optimize.close.277=true
+sens.optimize.close.278=true
+sens.optimize.close.279=true
+sens.optimize.close.280=true
+sens.optimize.endgame.281=stable
+sens.optimize.endgame.282=stable
+sens.optimize.endgame.283=stable
+sens.optimize.endgame.284=stable
+sens.optimize.endgame.285=stable
+sens.optimize.complete.286=yes
+sens.optimize.complete.287=yes
+sens.optimize.complete.288=yes
+sens.optimize.complete.289=yes
+sens.optimize.complete.290=yes
+sens.optimize.finishline.291=1.70
+sens.optimize.finishline.292=1.71
+sens.optimize.finishline.293=1.72
+sens.optimize.finishline.294=1.73
+sens.optimize.finishline.295=1.74
+sens.optimize.finishline.296=1.75
+sens.optimize.finishline.297=1.76
+sens.optimize.finishline.298=1.77
+sens.optimize.finishline.299=1.78
+sens.optimize.finishline.300=1.79
+touch.accel.scale=1.01
+touch.pressure.limit=0.0001
+touch.response.speed=fast
+touch.stability.level=high
+touch.curve.x=linear
+touch.curve.y=linear
+touch.smoothness.x=0
+touch.smoothness.y=0
+touch.micro.adjust.x=enabled
+touch.micro.adjust.y=enabled
+touch.deadzone.x=0
+touch.deadzone.y=0
+touch.friction.x=1
+touch.friction.y=1
+touch.follow.x=on
+touch.follow.y=on
+touch.precision.x=1.02
+touch.precision.y=1.02
+touch.tracking.x=1.03
+touch.tracking.y=1.03
+touch.stability.x=high
+touch.stability.y=high
+touch.fine.adjust.x=0.01
+touch.fine.adjust.y=0.01
+touch.response.factor.x=instant
+touch.response.factor.y=instant
+touch.cursor.speed.x=1.04
+touch.cursor.speed.y=1.04
+touch.cursor.scale.x=1.05
+touch.cursor.scale.y=1.05
+touch.cursor.curve.x=soft
+touch.cursor.curve.y=soft
+touch.movement.gain.x=1.06
+touch.movement.gain.y=1.06
+touch.movement.scale.x=1.07
+touch.movement.scale.y=1.07
+touch.movement.curve.x=fast
+touch.movement.curve.y=fast
+touch.input.bias.x=0
+touch.input.bias.y=0
+touch.input.offset.x=0
+touch.input.offset.y=0
+touch.input.stability.x=high
+touch.input.stability.y=high
+touch.input.precision.x=1.08
+touch.input.precision.y=1.08
+touch.axis.sensitivity.x=1.09
+touch.axis.sensitivity.y=1.09
+touch.axis.scale.x=1.10
+touch.axis.scale.y=1.10
+touch.axis.curve.x=linear
+touch.axis.curve.y=linear
+touch.axis.deadzone.x=0
+touch.axis.deadzone.y=0
+touch.axis.friction.x=1
+touch.axis.friction.y=1
+touch.axis.follow.x=on
+touch.axis.follow.y=on
+touch.axis.micro.x=enabled
+touch.axis.micro.y=enabled
+touch.axis.tracking.x=1.11
+touch.axis.tracking.y=1.11
+touch.axis.precision.x=1.12
+touch.axis.precision.y=1.12
+touch.control.gain.x=1.13
+touch.control.gain.y=1.13
+touch.control.scale.x=1.14
+touch.control.scale.y=1.14
+touch.control.curve.x=balanced
+touch.control.curve.y=balanced
+touch.control.deadzone.x=0
+touch.control.deadzone.y=0
+touch.control.friction.x=1
+touch.control.friction.y=1
+touch.control.follow.x=on
+touch.control.follow.y=on
+touch.control.smooth.x=0
+touch.control.smooth.y=0
+touch.control.micro.x=enabled
+touch.control.micro.y=enabled
+touch.precision.gain.x=1.15
+touch.precision.gain.y=1.15
+touch.precision.scale.x=1.16
+touch.precision.scale.y=1.16
+touch.precision.curve.x=soft
+touch.precision.curve.y=soft
+touch.precision.deadzone.x=0
+touch.precision.deadzone.y=0
+touch.precision.friction.x=1
+touch.precision.friction.y=1
+touch.precision.follow.x=on
+touch.precision.follow.y=on
+touch.precision.smooth.x=0
+touch.precision.smooth.y=0
+touch.precision.micro.x=enabled
+touch.precision.micro.y=enabled
+touch.response.gain.x=1.17
+touch.response.gain.y=1.17
+touch.response.scale.x=1.18
+touch.response.scale.y=1.18
+touch.response.curve.x=fast
+touch.response.curve.y=fast
+touch.response.deadzone.x=0
+touch.response.deadzone.y=0
+touch.response.friction.x=1
+touch.response.friction.y=1
+touch.response.follow.x=on
+touch.response.follow.y=on
+touch.response.smooth.x=0
+touch.response.smooth.y=0
+touch.response.micro.x=enabled
+touch.response.micro.y=enabled
+touch.stability.gain.x=1.19
+touch.stability.gain.y=1.19
+touch.stability.scale.x=1.20
+touch.stability.scale.y=1.20
+touch.stability.curve.x=balanced
+touch.stability.curve.y=balanced
+touch.stability.deadzone.x=0
+touch.stability.deadzone.y=0
+touch.stability.friction.x=1
+touch.stability.friction.y=1
+touch.stability.follow.x=on
+touch.stability.follow.y=on
+touch.stability.smooth.x=0
+touch.stability.smooth.y=0
+touch.stability.micro.x=enabled
+touch.stability.micro.y=enabled
+touch.track.gain.x=1.21
+touch.track.gain.y=1.21
+touch.track.scale.x=1.22
+touch.track.scale.y=1.22
+touch.track.curve.x=fast
+touch.track.curve.y=fast
+touch.track.deadzone.x=0
+touch.track.deadzone.y=0
+touch.track.friction.x=1
+touch.track.friction.y=1
+touch.track.follow.x=on
+touch.track.follow.y=on
+touch.track.smooth.x=0
+touch.track.smooth.y=0
+touch.track.micro.x=enabled
+touch.track.micro.y=enabled
+touch.track.precision.x=1.23
+touch.track.precision.y=1.23
+touch.track.response.x=1.24
+touch.track.response.y=1.24
+touch.touchflow.x.gain=1.25
+touch.touchflow.y.gain=1.25
+touch.touchflow.x.scale=1.26
+touch.touchflow.y.scale=1.26
+touch.touchflow.x.curve=linear
+touch.touchflow.y.curve=linear
+touch.touchflow.x.deadzone=0
+touch.touchflow.y.deadzone=0
+touch.touchflow.x.friction=1
+touch.touchflow.y.friction=1
+touch.touchflow.x.follow=on
+touch.touchflow.y.follow=on
+touch.touchflow.x.smooth=0
+touch.touchflow.y.smooth=0
+touch.touchflow.x.micro=enabled
+touch.touchflow.y.micro=enabled
+touch.touchflow.x.precision=1.27
+touch.touchflow.y.precision=1.27
+touch.touchflow.x.response=fast
+touch.touchflow.y.response=fast
+touch.touchflow.gain.x=1.28
+touch.touchflow.gain.y=1.28
+touch.touchflow.scale.x=1.29
+touch.touchflow.scale.y=1.29
+touch.touchflow.curve.x=balanced
+touch.touchflow.curve.y=balanced
+touch.touchflow.deadzone.x=0
+touch.touchflow.deadzone.y=0
+touch.touchflow.friction.x=1
+touch.touchflow.friction.y=1
+touch.touchflow.follow.x=on
+touch.touchflow.follow.y=on
+touch.touchflow.smooth.x=0
+touch.touchflow.smooth.y=0
+touch.touchflow.micro.x=enabled
+touch.touchflow.micro.y=enabled
+touch.touchflow.precision.x=1.30
+touch.touchflow.precision.y=1.30
+touch.touchflow.response.x=fast
+touch.touchflow.response.y=fast
+touch.touchfine.gain.x=1.31
+touch.touchfine.gain.y=1.31
+touch.touchfine.scale.x=1.32
+touch.touchfine.scale.y=1.32
+touch.touchfine.curve.x=soft
+touch.touchfine.curve.y=soft
+touch.touchfine.deadzone.x=0
+touch.touchfine.deadzone.y=0
+touch.touchfine.friction.x=1
+touch.touchfine.friction.y=1
+touch.touchfine.follow.x=on
+touch.touchfine.follow.y=on
+touch.touchfine.smooth.x=0
+touch.touchfine.smooth.y=0
+touch.touchfine.micro.x=enabled
+touch.touchfine.micro.y=enabled
+touch.touchfine.precision.x=1.33
+touch.touchfine.precision.y=1.33
+touch.touchfine.response.x=fast
+touch.touchfine.response.y=fast
+touch.touchsync.gain.x=1.34
+touch.touchsync.gain.y=1.34
+touch.touchsync.scale.x=1.35
+touch.touchsync.scale.y=1.35
+touch.touchsync.curve.x=linear
+touch.touchsync.curve.y=linear
+touch.touchsync.deadzone.x=0
+touch.touchsync.deadzone.y=0
+touch.touchsync.friction.x=1
+touch.touchsync.friction.y=1
+touch.touchsync.follow.x=on
+touch.touchsync.follow.y=on
+touch.touchsync.smooth.x=0
+touch.touchsync.smooth.y=0
+touch.touchsync.micro.x=enabled
+touch.touchsync.micro.y=enabled
+touch.touchsync.precision.x=1.36
+touch.touchsync.precision.y=1.36
+touch.touchsync.response.x=fast
+touch.touchsync.response.y=fast
+touch.touchmicro.gain.x=1.37
+touch.touchmicro.gain.y=1.37
+touch.touchmicro.scale.x=1.38
+touch.touchmicro.scale.y=1.38
+touch.touchmicro.curve.x=soft
+touch.touchmicro.curve.y=soft
+touch.touchmicro.deadzone.x=0
+touch.touchmicro.deadzone.y=0
+touch.touchmicro.friction.x=1
+touch.touchmicro.friction.y=1
+touch.touchmicro.follow.x=on
+touch.touchmicro.follow.y=on
+touch.touchmicro.smooth.x=0
+touch.touchmicro.smooth.y=0
+touch.touchmicro.micro.x=enabled
+touch.touchmicro.micro.y=enabled
+touch.touchmicro.precision.x=1.39
+touch.touchmicro.precision.y=1.39
+touch.touchmicro.response.x=fast
+touch.touchmicro.response.y=fast
+touch.touchfine2.gain.x=1.40
+touch.touchfine2.gain.y=1.40
+touch.touchfine2.scale.x=1.41
+touch.touchfine2.scale.y=1.41
+touch.touchfine2.curve.x=balanced
+touch.touchfine2.curve.y=balanced
+touch.touchfine2.deadzone.x=0
+touch.touchfine2.deadzone.y=0
+touch.touchfine2.friction.x=1
+touch.touchfine2.friction.y=1
+touch.touchfine2.follow.x=on
+touch.touchfine2.follow.y=on
+touch.touchfine2.smooth.x=0
+touch.touchfine2.smooth.y=0
+touch.touchfine2.micro.x=enabled
+touch.touchfine2.micro.y=enabled
+touch.touchfine2.precision.x=1.42
+touch.touchfine2.precision.y=1.42
+touch.touchfine2.response.x=fast
+touch.touchfine2.response.y=fast
+touch.touchflow2.gain.x=1.43
+touch.touchflow2.gain.y=1.43
+touch.touchflow2.scale.x=1.44
+touch.touchflow2.scale.y=1.44
+touch.touchflow2.curve.x=soft
+touch.touchflow2.curve.y=soft
+touch.touchflow2.deadzone.x=0
+touch.touchflow2.deadzone.y=0
+touch.touchflow2.friction.x=1
+touch.touchflow2.friction.y=1
+touch.touchflow2.follow.x=on
+touch.touchflow2.follow.y=on
+touch.touchflow2.smooth.x=0
+touch.touchflow2.smooth.y=0
+touch.touchflow2.micro.x=enabled
+touch.touchflow2.micro.y=enabled
+touch.touchflow2.precision.x=1.45
+touch.touchflow2.precision.y=1.45
+touch.touchflow2.response.x=fast
+touch.touchflow2.response.y=fast
+touch.touchfine3.gain.x=1.46
+touch.touchfine3.gain.y=1.46
+touch.touchfine3.scale.x=1.47
+touch.touchfine3.scale.y=1.47
+touch.touchfine3.curve.x=linear
+touch.touchfine3.curve.y=linear
+touch.touchfine3.deadzone.x=0
+touch.touchfine3.deadzone.y=0
+touch.touchfine3.friction.x=1
+touch.touchfine3.friction.y=1
+touch.touchfine3.follow.x=on
+touch.touchfine3.follow.y=on
+touch.touchfine3.smooth.x=0
+touch.touchfine3.smooth.y=0
+touch.touchfine3.micro.x=enabled
+touch.touchfine3.micro.y=enabled
+touch.touchfine3.precision.x=1.48
+touch.touchfine3.precision.y=1.48
+touch.touchfine3.response.x=fast
+touch.touchfine3.response.y=fast
+touch.opt.xPrecision=1.50
+touch.opt.yPrecision=1.51
+touch.opt.xSmooth=0
+touch.opt.ySmooth=0
+touch.opt.xMicroAdjust=enabled
+touch.opt.yMicroAdjust=enabled
+touch.opt.xDeadzone=0
+touch.opt.yDeadzone=0
+touch.opt.xResponseCurve=linear
+touch.opt.yResponseCurve=linear
+touch.opt.xTrackingSpeed=1.52
+touch.opt.yTrackingSpeed=1.53
+touch.opt.xFollowGain=1.54
+touch.opt.yFollowGain=1.55
+touch.opt.xStability=high
+touch.opt.yStability=high
+touch.opt.xCursorScale=1.56
+touch.opt.yCursorScale=1.57
+touch.opt.xFineTune=0.01
+touch.opt.yFineTune=0.01
+touch.opt.xSmoothFactor=0
+touch.opt.ySmoothFactor=0
+touch.opt.xPrecisionBoost=1.58
+touch.opt.yPrecisionBoost=1.59
+touch.opt.xMicroGain=1.60
+touch.opt.yMicroGain=1.61
+touch.opt.xCurveFactor=fast
+touch.opt.yCurveFactor=fast
+touch.opt.xAxisScale=1.62
+touch.opt.yAxisScale=1.63
+touch.opt.xAxisGain=1.64
+touch.opt.yAxisGain=1.65
+touch.opt.xAxisStability=high
+touch.opt.yAxisStability=high
+touch.opt.xCursorFollow=on
+touch.opt.yCursorFollow=on
+touch.opt.xResponseBoost=1.66
+touch.opt.yResponseBoost=1.67
+touch.opt.xTrackingPrecision=1.68
+touch.opt.yTrackingPrecision=1.69
+touch.opt.xMicroStability=enabled
+touch.opt.yMicroStability=enabled
+touch.opt.xFineCurve=balanced
+touch.opt.yFineCurve=balanced
+touch.opt.xDeadzoneAdjust=0
+touch.opt.yDeadzoneAdjust=0
+touch.opt.xFollowStrength=on
+touch.opt.yFollowStrength=on
+touch.opt.xResponseTime=fast
+touch.opt.yResponseTime=fast
+touch.opt.xCursorBoost=1.70
+touch.opt.yCursorBoost=1.71
+touch.opt.xMicroTune=1.72
+touch.opt.yMicroTune=1.73
+touch.opt.xPrecisionCurve=linear
+touch.opt.yPrecisionCurve=linear
+touch.opt.xAxisResponse=fast
+touch.opt.yAxisResponse=fast
+touch.opt.xTrackingBoost=1.74
+touch.opt.yTrackingBoost=1.75
+touch.opt.xFineAdjust=0.02
+touch.opt.yFineAdjust=0.02
+MODO XIT👹
+settings put system gpu.render.cache 1
+settings put system gpu.render.prefetch 1
+settings put system gpu.overclock.enable 1
+settings put system cpu.boost.enable 1
+settings put system cpu.max.freq 2800000
+settings put system cpu.min.freq 300000
+settings put system cpu.scaling.policy performance
+settings put system cpu.hotplug.enable 1
+settings put system cpu.migration.enable 1
+settings put system cpu.sleep.disable 1
+settings put system gpu.turbo.enable 1
+settings put system gpu.highfps.enable 1
+settings put system memory.compaction aggressive
+settings put system memory.swap.enable 1
+settings put system memory.zram.enable 1
+settings put system memory.lowpressure.enable 1
+settings put system memory.cache.clean 1
+settings put system anim.scale 0.5
+settings put system window.anim.scale 0.5
+settings put system transition.anim.scale 0.5
+settings put system fps.max 120
+settings put system fps.stable 1
+settings put system render.pipeline.optimize 1
+settings put system render.thread.enable 1
+settings put system render.texture.cache 1
+settings put system render.frame.skip 0
+settings put system render.vsync 0
+settings put system render.buffer.prefetch 1
+settings put system io.scheduler cfq
+settings put system io.numa.enable 1
+settings put system io.read-ahead 4096
+settings put system io.writeback 1
+settings put system io.flush.enable 1
+settings put system io.cache.policy 1
+settings put system powermode.performance 1
+settings put system powermode.turbo 1
+settings put system powermode.battery 0
+settings put system powermode.adaptive 0
+settings put system throttling.enable 0
+settings put system throttling.cpu 0
+settings put system throttling.gpu 0
+settings put system throttling.temp 0
+settings put system app.background.limit 3
+settings put system app.anim.disable 1
+settings put system app.cache.clear 1
+settings put system app.compact.enable 1
+settings put system app.dexopt.high 1
+settings put system zram.compression lz4
+settings put system zram.size 512
+settings put system compression.memory aggressive
+settings put system memory.reclaim.enable 1
+settings put system memory.cleanup.interval 100
+settings put system debug.performance.enable 1
+settings put system debug.fps.log 0
+settings put system debug.gpu.log 0
+settings put system debug.cpu.log 0
+settings put system debug.memory.log 0
+settings put system debug.anim.log 0
+settings put system display.refresh.rate 120
+settings put system display.max.refresh 120
+settings put system display.min.refresh 60
+settings put system display.dynamic.refresh.enable 1
+settings put system display.color.optimization 1
+settings put system display.smoothness 1
+settings put system display.smooth.animation 1
+settings put system display.brightness.optimization 1
+settings put system display.adaptive.brightness.enable 1
+settings put system display.highfps.mode 1
+settings put system display.lowlatency.enable 1
+settings put system display.framebuffer.prefetch 1
+settings put system display.gpu.vsync 0
+settings put system display.hw.acceleration 1
+settings put system display.dithering.enable 0
+settings put system display.panel.fps 120
+settings put system display.panel.stable 1
+settings put system display.overscan.disable 1
+settings put system display.color.depth 10
+settings put system display.color.range full
+settings put system display.color.mode vivid
+settings put system display.color.correction off
+settings put system display.render.pipeline 1
+settings put system display.refresh.dynamic 1
+settings put system display.refresh.stable 1
+settings put system display.render.buffers 2
+settings put system display.frame.skip 0
+settings put system display.touch.latency 0
+settings put system display.touch.response 1
+settings put system display.touch.smooth 1
+settings put system display.touch.precision 1
+settings put system display.gpu.cache 1
+settings put system display.gpu.prefetch 1
+settings put system display.gpu.pipeline 1
+settings put system display.gpu.overdrive 1
+settings put system display.gpu.render.enable 1
+settings put system display.gpu.render.cache 1
+settings put system display.gpu.frameboost 1
+settings put system display.gpu.texture.prefetch 1
+settings put system display.gpu.threaded 1
+settings put system display.gpu.highres.enable 1
+settings put system display.gpu.lowlatency.enable 1
+settings put system display.gpu.turbo.enable 1
+settings put system display.gpu.render.max 1
+settings put system display.gpu.render.stable 1
+settings put system display.gpu.optimal.enable 1
+settings put system display.gpu.optimal.max 1
+settings put system display.gpu.optimal.stable 1
+settings put system display.refresh.fps 120
+settings put system display.refresh.optimize 1
+settings put system display.refresh.threaded 1
+settings put system display.refresh.adaptive 1
+settings put system display.refresh.lock 1
+settings put system display.refresh.minimize 0
+settings put system display.refresh.frameboost 1
+settings put system display.refresh.lowlatency 1
+settings put system touch.sensitivity.base 1
+settings put system touch.sensitivity.global 1
+settings put system touch.sensitivity.micro 0.85
+settings put system touch.sensitivity.fine 0.9
+settings put system touch.sensitivity.precision 1
+settings put system touch.sensitivity.stability 1
+settings put system touch.sensitivity.smooth 1
+settings put system touch.sensitivity.linear 1
+settings put system touch.response.enable 1
+settings put system touch.response.delay 0
+settings put system touch.response.fast 1
+settings put system touch.gesture.enable 1
+settings put system touch.gesture.smooth 1
+settings put system touch.gesture.precision 1
+settings put system touch.gesture.stability 1
+settings put system touch.doubletap.enable 1
+settings put system touch.longpress.enable 1
+settings put system touch.tap.duration 50
+settings put system touch.swipe.distance 10
+settings put system touch.swipe.speed 1
+settings put system touch.scroll.smooth 1
+settings put system touch.scroll.acceleration 1
+settings put system touch.scroll.friction 0.5
+settings put system touch.multi.enable 1
+settings put system touch.multi.fingers 5
+settings put system touch.multi.precision 1
+settings put system touch.multi.smooth 1
+settings put system touch.multi.stability 1
+settings put system touch.pressure.scale 1
+settings put system touch.pressure.enable 1
+settings put system touch.calibration.enable 1
+settings put system touch.calibration.x 1
+settings put system touch.calibration.y 1
+settings put system touch.noise.filter 1
+settings put system touch.jitter.filter 1
+settings put system touch.debounce 0
+settings put system touch.filter.fast 1
+settings put system touch.filter.precise 1
+settings put system touch.filter.stable 1
+settings put system touch.filter.linear 1
+settings put system touch.filter.smooth 1
+settings put system touch.filter.multi 1
+settings put system touch.filter.max 1
+settings put system touch.filter.min 1
+settings put system touch.filter.avg 1
+settings put system touch.optimization.enable 1
+settings put system touch.optimization.fast 1
+settings put system touch.optimization.stable 1
+settings put system touch.optimization.smooth 1
+settings put system touch.optimization.precise 1
+settings put system touch.optimization.linear 1
+settings put system touch.optimization.multi 1
+settings put system touch.optimization.high 1
+settings put system touch.optimization.max 1
+settings put system touch.optimization.min 1
+settings put global net.tcp.buffersize 4096
+settings put global net.tcp.keepalive 1
+settings put global net.tcp.low_latency 1
+settings put global net.tcp.fastopen 1
+settings put global net.tcp.window.scale 8
+settings put global net.tcp.cwnd 32
+settings put global net.tcp.rto.min 100
+settings put global net.tcp.rto.max 600
+settings put global net.dns.cache.enable 1
+settings put global net.dns.cache.size 512
+settings put global net.dns.prefetch 1
+settings put global net.dns.timeout 5
+settings put global net.http.keepalive 1
+settings put global net.http.maxconn 10
+settings put global net.http.pipeline 1
+settings put global net.http.prefetch 1
+settings put global net.http.cache.enable 1
+settings put global net.http.cache.size 1024
+settings put global net.http.retry 2
+settings put global net.http.timeout 10
+settings put global net.http.compress 1
+settings put global net.http.optimized 1
+settings put global net.http.stable 1
+settings put global net.http.threaded 1
+settings put global net.http.fast 1
+settings put global net.wifi.scan.interval 1000
+settings put global net.wifi.optimized 1
+settings put global net.wifi.stable 1
+settings put global net.wifi.prefetch 1
+settings put global net.wifi.max.conn 8
+settings put global net.wifi.lowlatency 1
+settings put global net.wifi.turbo 1
+settings put global net.mobile.data.optimized 1
+settings put global net.mobile.data.lowlatency 1
+settings put global net.mobile.data.threaded 1
+settings put global net.mobile.data.cache 1
+settings put global net.mobile.data.prefetch 1
+settings put global net.mobile.data.retry 2
+settings put global net.mobile.data.tcp.cwnd 32
+settings put global net.mobile.data.tcp.buffersize 4096
+settings put global net.mobile.data.tcp.lowlatency 1
+settings put global net.mobile.data.tcp.fastopen 1
+settings put global net.mobile.data.tcp.rto.min 100
+settings put global net.mobile.data.tcp.rto.max 600
+settings put global net.mobile.data.tcp.window.scale 8
+settings put global net.mobile.data.dns.cache 1
+settings put global net.mobile.data.dns.prefetch 1
+settings put global net.mobile.data.dns.timeout 5
+settings put global net.mobile.data.http.keepalive 1
+settings put global net.mobile.data.http.maxconn 10
+settings put global net.mobile.data.http.pipeline 1
+settings put global net.mobile.data.http.prefetch 1
+settings put global net.mobile.data.http.cache.enable 1
+settings put global net.mobile.data.http.cache.size 1024
+settings put global net.mobile.data.http.retry 2
+settings put global net.mobile.data.http.timeout 10
+settings put global net.mobile.data.http.compress 1
+settings put global net.mobile.data.http.optimized 1
+settings put global net.mobile.data.http.stable 1
+settings put global net.mobile.data.http.threaded 1
+settings put global net.mobile.data.http.fast 1
+
+</body>
+</html>
